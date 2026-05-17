@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proyectos Koudt</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#171837",
+                      "outline": "#777683",
+                      "on-surface-variant": "#464652",
+                      "on-primary-fixed-variant": "#383b97",
+                      "on-background": "#171837",
+                      "tertiary-fixed": "#ffdcc0",
+                      "tertiary": "#613400",
+                      "tertiary-fixed-dim": "#ffb877",
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-surface": "#2c2d4d",
+                      "surface-dim": "#d7d6ff",
+                      "surface-container-high": "#e8e6ff",
+                      "inverse-primary": "#c0c1ff",
+                      "surface-container-low": "#f5f2ff",
+                      "primary": "#30338f",
+                      "surface-tint": "#5054b1",
+                      "on-error": "#ffffff",
+                      "gray-bg": "#F8F9FF",
+                      "status-development": "#F59E0B",
+                      "surface-container": "#eeecff",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-secondary-container": "#616363",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f2efff",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "lavender-soft": "#E9EAF7",
+                      "on-tertiary-fixed": "#2d1600",
+                      "tertiary-container": "#824800",
+                      "surface": "#fcf8ff",
+                      "error": "#ba1a1a",
+                      "secondary": "#5d5f5f",
+                      "on-tertiary-fixed-variant": "#6b3b00",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#04006d",
+                      "background": "#fcf8ff",
+                      "status-active": "#22C55E",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "outline-variant": "#c7c5d4",
+                      "surface-container-highest": "#e1e0ff",
+                      "secondary-container": "#dfe0e0",
+                      "surface-bright": "#fcf8ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e1e0ff",
+                      "on-tertiary": "#ffffff",
+                      "status-exploration": "#6366F1",
+                      "lavender-subtle": "#F4F5FB",
+                      "on-tertiary-container": "#ffbf87",
+                      "primary-container": "#484ca8",
+                      "on-primary-container": "#c6c8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "container-max": "1280px",
+                      "margin-desktop": "48px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg text-on-surface font-sans min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto bg-surface dark:bg-surface-container-lowest shadow-sm h-[72px]">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Koudt</div>
+<nav class="hidden md:flex gap-gutter">
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Inicio</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Proyectos</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Soporte</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Privacidad</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Términos</a>
+</nav>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:shadow-md transition-shadow">Contactar</button>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-[120px] pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-16 md:mb-24 text-center md:text-left max-w-3xl">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-6">Proyectos Koudt</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Una colección de aplicaciones, herramientas y experimentos digitales creados bajo la marca Koudt.</p>
+</section>
+<!-- Filters -->
+<section class="mb-12">
+<div class="flex flex-wrap gap-4 items-center justify-center md:justify-start">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-full">Todos</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full hover:bg-surface-dim transition-colors">En desarrollo</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full hover:bg-surface-dim transition-colors">Activos</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full hover:bg-surface-dim transition-colors">Experimentos</button>
+</div>
+</section>
+<!-- Projects Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-24">
+<!-- Project Card 1: Liquida -->
+<article class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-surface-variant flex flex-col h-full">
+<div class="mb-6 flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-status-development/10 text-status-development">En Desarrollo</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Liquida</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">App de finanzas personales diseñada para ofrecer control total sobre gastos e ingresos con una interfaz intuitiva y analíticas claras.</p>
+<div class="space-y-4">
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tecnologías</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">React Native</span>
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">Expo</span>
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">TypeScript</span>
+</div>
+</div>
+</article>
+<!-- Project Card 2: Koudt Web -->
+<article class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-surface-variant flex flex-col h-full">
+<div class="mb-6 flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">language</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-status-active/10 text-status-active">Activo</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Koudt Web</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">El sitio oficial de la marca Koudt. Un espacio digital optimizado para velocidad, accesibilidad y presentación de portafolio.</p>
+<div class="space-y-4">
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tecnologías</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">Web Estática</span>
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">Cloudflare Pages</span>
+</div>
+</div>
+</article>
+<!-- Project Card 3: Hello World -->
+<article class="bg-surface-container-lowest rounded-xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-surface-variant flex flex-col h-full">
+<div class="mb-6 flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">science</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-lavender-soft text-primary">Exploración</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Hello World</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Un laboratorio digital de código abierto para prototipos rápidos, pruebas de concepto y experimentos de UI/UX.</p>
+<div class="space-y-4">
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tecnologías</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-md bg-lavender-subtle text-primary font-label-sm text-label-sm">Varias</span>
+</div>
+</div>
+</article>
+</section>
+<!-- Bottom CTA -->
+<section class="bg-surface-container-lowest rounded-xl p-12 text-center shadow-sm border border-surface-variant max-w-4xl mx-auto">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Los proyectos evolucionan constantemente</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-xl mx-auto">Estamos siempre explorando nuevas tecnologías y soluciones. Si te interesa colaborar o saber más, hablemos.</p>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-8 py-3 rounded-lg hover:shadow-md transition-shadow inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+                Contactar
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between gap-gutter bg-primary-container dark:bg-primary">
+<div class="flex flex-col gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Koudt</span>
+<span class="font-body-sm text-body-sm text-on-primary/80">© 2026 Koudt. Todos los derechos reservados.</span>
+</div>
+<nav class="flex flex-wrap gap-x-6 gap-y-4 md:justify-end items-center">
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Inicio</a>
+<a class="font-label-md text-label-md text-on-primary font-bold underline hover:text-on-primary transition-opacity duration-200" href="#">Proyectos</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Soporte</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Términos</a>
+</nav>
+</footer>
+</body></html>

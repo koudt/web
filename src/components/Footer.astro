@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../data/i18n';
+import { getFooterItems } from '../data/i18n';
+
+type Props = {
+  currentPath: string;
+  locale: Locale;
+};
+
+const { currentPath, locale } = Astro.props;
+const items = getFooterItems(locale);
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a href={items[0].href} class="site-footer__logo" aria-label="Koudt home">
+        <img
+          src={`${import.meta.env.BASE_URL}assets/images/logo.png`}
+          alt="Logo de Koudt"
+          class="site-footer__mark"
+          width="44"
+          height="44"
+        />
+      </a>
+      <p class="site-footer__tagline">
+        {locale === 'es'
+          ? 'Productos digitales, aplicaciones y herramientas web.'
+          : 'Digital products, applications, and web tools.'}
+      </p>
+      <a href="mailto:hello.world@koudt.dev" class="site-footer__email">hello.world@koudt.dev</a>
+      <p class="site-footer__copy">
+        {locale === 'es' ? '© 2026 Koudt. Todos los derechos reservados.' : '© 2026 Koudt. All rights reserved.'}
+      </p>
+    </div>
+
+    <nav
+      class="site-footer__nav"
+      aria-label={locale === 'es' ? 'Enlaces del pie de página' : 'Footer links'}
+    >
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            class:list={['site-footer__link', currentPath === item.href && 'is-active']}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

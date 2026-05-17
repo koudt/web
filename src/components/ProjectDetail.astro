@@ -1,0 +1,142 @@
+---
+import Button from './Button.astro';
+import Layout from './Layout.astro';
+import type { Locale } from '../data/i18n';
+import type { Project } from '../data/projects';
+import { buildAlternates, localizePath } from '../data/i18n';
+import { getProjectPath, projectStatusLabels } from '../data/projects';
+
+type Props = {
+  locale: Locale;
+  project: Project;
+};
+
+const { locale, project } = Astro.props;
+const path = getProjectPath(locale, project.slug);
+const canonicalPath = `/projects/${project.slug}/`;
+const alternates = buildAlternates(canonicalPath);
+const title =
+  locale === 'es'
+    ? `${project.name} | Proyecto Koudt`
+    : `${project.name} | Koudt project`;
+const description = project.description[locale];
+const statusLabel = projectStatusLabels[project.status][locale];
+const listPath = localizePath(locale, '/projects/');
+const contactPath = localizePath(
+  locale,
+  `/contact/?subject=${project.kind === 'software' ? 'soporte' : 'proyectos'}&project=${encodeURIComponent(project.name)}`
+);
+
+const schemaByKind = {
+  software: {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: project.name,
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Android, iOS',
+    url: `https://koudt.dev${alternates[locale]}`,
+    image: `https://koudt.dev${project.image}`,
+    brand: {
+      '@type': 'Brand',
+      name: 'Koudt',
+    },
+  },
+  website: {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: project.name,
+    description,
+    url: `https://koudt.dev${alternates[locale]}`,
+    image: `https://koudt.dev${project.image}`,
+    inLanguage: locale,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Koudt',
+    },
+  },
+  'creative-work': {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.name,
+    description,
+    url: `https://koudt.dev${alternates[locale]}`,
+    image: `https://koudt.dev${project.image}`,
+    creator: {
+      '@type': 'Organization',
+      name: 'Koudt',
+    },
+  },
+};
+---
+<Layout
+  title={title}
+  description={description}
+  path={path}
+  locale={locale}
+  image={project.image}
+  alternates={alternates}
+  jsonLd={schemaByKind[project.kind]}
+>
+  <main class="page-main">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="project-detail-hero">
+        <div class="project-detail-hero__copy">
+          <p class="project-detail-hero__eyebrow">
+            {locale === 'es' ? 'Proyecto Koudt' : 'Koudt project'}
+          </p>
+          <h1>{project.name}</h1>
+          <p class="page-hero__lead">{description}</p>
+          <div class="project-detail-hero__meta">
+            <span class="status-pill">{statusLabel}</span>
+            <span class="project-detail-hero__icon material-symbols-outlined" aria-hidden="true">
+              {project.icon}
+            </span>
+          </div>
+          <div class="project-detail-hero__actions">
+            <Button href={contactPath} variant="primary">
+              {locale === 'es' ? 'Solicitar información' : 'Request information'}
+            </Button>
+            <Button href={listPath} variant="secondary">
+              {locale === 'es' ? 'Volver a proyectos' : 'Back to projects'}
+            </Button>
+          </div>
+        </div>
+
+        <div class="project-detail-hero__media">
+          <img
+            src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, '')}`}
+            alt={project.imageAlt[locale]}
+            width="512"
+            height="512"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container project-detail-grid">
+        <article class="project-detail-panel reveal" data-reveal>
+          <h2>{locale === 'es' ? 'Características' : 'Features'}</h2>
+          <ul class="project-card__list">
+            {project.features[locale].map((feature) => <li>{feature}</li>)}
+          </ul>
+        </article>
+
+        <article class="project-detail-panel reveal" data-reveal>
+          <h2>{locale === 'es' ? 'Tecnologías' : 'Technologies'}</h2>
+          <div class="project-card__tags">
+            {project.tech.map((tech) => <span class="tech-tag">{tech}</span>)}
+          </div>
+          {project.externalHref && (
+            <div class="project-detail-panel__cta">
+              <Button href={localizePath(locale, project.externalHref)} variant="secondary">
+                {locale === 'es' ? 'Ver sitio' : 'View site'}
+              </Button>
+            </div>
+          )}
+        </article>
+      </div>
+    </section>
+  </main>
+</Layout>

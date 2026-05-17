@@ -1,0 +1,99 @@
+---
+import Layout from '../../components/Layout.astro';
+import Button from '../../components/Button.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { buildAlternates, localizePath } from '../../data/i18n';
+import { projects, getProjectPath, projectStatusLabels } from '../../data/projects';
+
+const projectSchemas = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Koudt Projects',
+  description:
+    'Explore Koudt digital projects: mobile applications, web tools, technology experiments, and products in development.',
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://koudt.dev${getProjectPath('en', project.slug)}`,
+      name: project.name,
+    })),
+  },
+};
+---
+<Layout
+  title="Koudt Projects | Apps, tools, and digital experiments"
+  description="Explore Koudt digital projects: mobile applications, web tools, technology experiments, and products in development."
+  path="/en/projects/"
+  locale="en"
+  image="/assets/images/project-koudt-web.jpg"
+  alternates={buildAlternates('/projects/')}
+  jsonLd={projectSchemas}
+>
+  <main class="page-main page-main--projects">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="page-hero__content">
+        <h1>Koudt Projects</h1>
+        <p class="page-hero__lead">
+          A collection of applications, tools, and digital experiments created under the Koudt brand.
+        </p>
+        <p class="page-hero__body">
+          Every project starts with a simple idea: create something useful, clear, and easy to use. Some products are in development, others are in exploration, and others are publicly available.
+        </p>
+      </div>
+    </section>
+
+    <section class="container section--compact">
+      <div class="filter-bar" data-project-filters>
+        <Button variant="chip" dataFilter="All" className="is-selected">All</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.development.en}>In development</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.active.en}>Active</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.exploration.en}>Experiments</Button>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="projects-grid projects-grid--detailed" data-project-grid>
+        {projects.map((project) => <ProjectCard project={project} locale="en" detailed={true} />)}
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="cta-panel cta-panel--boxed reveal" data-reveal>
+          <h2>Projects evolve constantly.</h2>
+          <p>
+            Koudt is under permanent construction. New ideas, applications, and tools will be added over time.
+          </p>
+          <Button href={localizePath('en', '/contact/')} variant="primary">Write to Koudt</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    const filtersRoot = document.querySelector('[data-project-filters]');
+    const cards = Array.from(document.querySelectorAll('[data-project-grid] [data-status]'));
+
+    filtersRoot?.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-filter]') : null;
+      if (!target) return;
+
+      const filter = target.getAttribute('data-filter');
+      const buttons = filtersRoot.querySelectorAll('[data-filter]');
+
+      buttons.forEach((button) => {
+        button.classList.toggle('is-selected', button === target);
+        button.setAttribute('aria-pressed', String(button === target));
+      });
+
+      cards.forEach((card) => {
+        const status = card.getAttribute('data-status');
+        const shouldShow = filter === 'All' || status === filter;
+        card.toggleAttribute('hidden', !shouldShow);
+      });
+    });
+  </script>
+</Layout>

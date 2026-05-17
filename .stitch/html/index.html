@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Koudt - Inicio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#171837",
+                        "outline": "#777683",
+                        "on-surface-variant": "#464652",
+                        "on-primary-fixed-variant": "#383b97",
+                        "on-background": "#171837",
+                        "tertiary-fixed": "#ffdcc0",
+                        "tertiary": "#613400",
+                        "tertiary-fixed-dim": "#ffb877",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-surface": "#2c2d4d",
+                        "surface-dim": "#d7d6ff",
+                        "surface-container-high": "#e8e6ff",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-container-low": "#f5f2ff",
+                        "primary": "#30338f",
+                        "surface-tint": "#5054b1",
+                        "on-error": "#ffffff",
+                        "gray-bg": "#F8F9FF",
+                        "status-development": "#F59E0B",
+                        "surface-container": "#eeecff",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-secondary-container": "#616363",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f2efff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "lavender-soft": "#E9EAF7",
+                        "on-tertiary-fixed": "#2d1600",
+                        "tertiary-container": "#824800",
+                        "surface": "#fcf8ff",
+                        "error": "#ba1a1a",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#04006d",
+                        "background": "#fcf8ff",
+                        "status-active": "#22C55E",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "outline-variant": "#c7c5d4",
+                        "surface-container-highest": "#e1e0ff",
+                        "secondary-container": "#dfe0e0",
+                        "surface-bright": "#fcf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e1e0ff",
+                        "on-tertiary": "#ffffff",
+                        "status-exploration": "#6366F1",
+                        "lavender-subtle": "#F4F5FB",
+                        "on-tertiary-container": "#ffbf87",
+                        "primary-container": "#484ca8",
+                        "on-primary-container": "#c6c8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased pt-24">
+<!-- TopNavBar Component -->
+<header class="bg-surface dark:bg-surface-container-lowest shadow-sm fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">
+            Koudt
+        </div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Inicio</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Proyectos</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Soporte</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Privacidad</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Términos</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 hidden md:block">
+                Contactar
+            </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-20 md:py-32 max-w-container-max mx-auto flex flex-col items-center text-center">
+<h1 class="font-headline-xl text-headline-xl text-on-surface max-w-4xl mb-6">
+                Koudt crea productos digitales simples, útiles y con propósito.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                Diseñamos y desarrollamos aplicaciones móviles y herramientas web que resuelven problemas reales, priorizando la claridad técnica y la experiencia del usuario.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-8 py-4 rounded-lg shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                    Ver proyectos
+                </button>
+<button class="bg-surface text-primary-container font-label-md text-label-md px-8 py-4 rounded-lg border-[1.5px] border-primary-container hover:bg-surface-container-low transition-colors duration-200">
+                    Contactar
+                </button>
+</div>
+<div class="w-full mt-24 h-[400px] rounded-xl bg-surface-container shadow-[0_8px_30px_rgb(48,51,143,0.06)] overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="A clean, minimalist digital workspace showing a modern laptop on a pristine white desk. The screen displays abstract, high-end user interface wireframes in soft lavender and deep indigo tones. The lighting is bright and even, creating a professional, forward-thinking corporate aesthetic that emphasizes clarity and digital precision. Ample negative space surrounds the central objects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg9fPtlplT7d30-C83pCCjRnvNQxrkTiF5-unhmZmscX2nxL3ibep3_vwx6eJPCb0XiD8e1_fXia5JVukvgp9uEtXo-8Sjp3S5mc9H9-aNV7yu7VwQUWcI9dv6v6fw7A5XsKNjuksRgT1hOoMem_ATnim8FkXMDFZ4vmgoSZ7yw_LEPPTZCoMa_hONbwjpGWOzzja7xIj88bXwo3qvOFm1h33f0QLOqSVAM4eLc1sn2I3CNQOA7efxiKGh1pJYHo_o_XeEddySNAQ"/>
+</div>
+</section>
+<!-- What is Koudt? (Bento Grid) -->
+<section class="w-full bg-lavender-soft py-24">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">¿Qué es Koudt?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Una marca para construir, probar y lanzar ideas digitales.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Card 1 -->
+<div class="col-span-1 md:col-span-8 bg-surface rounded-xl p-8 md:p-12 shadow-[0_4px_20px_rgb(48,51,143,0.04)] hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between min-h-[320px]">
+<div>
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center mb-6 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smartphone</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Aplicaciones móviles</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                                Soluciones nativas y multiplataforma diseñadas para la eficiencia en el bolsillo del usuario.
+                            </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="col-span-1 md:col-span-4 bg-surface rounded-xl p-8 shadow-[0_4px_20px_rgb(48,51,143,0.04)] hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between min-h-[320px]">
+<div>
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center mb-6 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">web</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Herramientas web</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Plataformas escalables y paneles de control que optimizan procesos complejos.
+                            </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="col-span-1 md:col-span-12 bg-surface rounded-xl p-8 md:p-12 shadow-[0_4px_20px_rgb(48,51,143,0.04)] hover:-translate-y-1 transition-transform duration-300 flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center mb-6 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Productos digitales</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Desde la concepción de la idea hasta el despliegue en producción, construimos ecosistemas completos con una arquitectura robusta y diseño minimalista.
+                            </p>
+</div>
+<div class="flex-1 w-full h-48 md:h-64 rounded-lg overflow-hidden bg-gray-bg relative">
+<img class="w-full h-full object-cover" data-alt="Abstract 3D rendering of layered geometric shapes representing digital architecture. Clean white and soft lavender blocks interlock logically. The lighting is studio quality, emphasizing crisp edges and subtle ambient occlusion shadows, conveying reliability and structural integrity in a minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKV3s3NA-usfln24uT0nd6KadhGVlmrIY_FSUZONbBn38IcEpsdzP_9w_uc4Du6MxPRY4SB7-HIBijW8niOfwxno6M1I3ntJ0VMIlPtQFsGiBkKZ46E8dnb7ywxQFUUTjsDlvOQOB4e6zRmRAkEaovb9WklI6VmSUraZ32J4Qw88ImVbN-NsWhe4xhQudf2_s-bBRxd77-1IUiUOgMbxpncqAs33Ss5yoiOBpqv9kC54jjCMdmTq_a2Y0p9GmwzcRkEfKZHS3T4mA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Focus Section -->
+<section class="w-full py-24 bg-surface">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Tecnología clara. Diseño simple. Resultados útiles.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Value 1 -->
+<div class="p-6">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl">check_circle</span>
+</div>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface mb-2">Simple</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Interfaces limpias sin elementos superfluos. Solo lo que el usuario necesita.
+                        </p>
+</div>
+<!-- Value 2 -->
+<div class="p-6">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl">build</span>
+</div>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface mb-2">Funcional</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            El rendimiento y la utilidad priman sobre la ornamentación innecesaria.
+                        </p>
+</div>
+<!-- Value 3 -->
+<div class="p-6">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl">trending_up</span>
+</div>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface mb-2">Escalable</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Arquitecturas preparadas para crecer y adaptarse a futuras demandas.
+                        </p>
+</div>
+<!-- Value 4 -->
+<div class="p-6">
+<div class="mb-4 text-primary">
+<span class="material-symbols-outlined text-4xl">shield</span>
+</div>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface mb-2">Confiable</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Código robusto y testeado que garantiza estabilidad y seguridad.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects -->
+<section class="w-full bg-gray-bg py-24">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12 flex justify-between items-end">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Proyectos Destacados</h2>
+<a class="font-label-md text-label-md text-primary hover:underline hidden md:block" href="#">Ver todos</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Project 1 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_16px_rgb(48,51,143,0.05)] flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of a sleek smartphone screen displaying a complex financial application interface. The design is highly minimalist, featuring precise line graphs in indigo against a stark white background. The lighting highlights the glossy surface of the device, conveying modern technological capability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk7OxPqUJ3i4OXl9gk5v-Cgu9CcZRsHoKnNwHX0WkX8MF6CTDzAKyzoMdQxal7n_bbKRAsZzABYXP2qT0tyZZ6w0ST0oJDpJ4K40FLTQh14tboin73OA-lBAf-xIfxijrGk9TLWoSr4eJH29Dsl_HUHkPWFn-H6a9ggS3zMp_GzZacX1nuTTjy86YOgfFQhFJ-7AbUOE9PPQfiVISMNxmm4I4rsRH-NzYpJyq0Wuwlz-hpLsaMsiCHCVsnfh9GuZ1TAGouKOvkhnQ"/>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<span class="inline-block px-3 py-1 rounded-full bg-status-development/10 text-status-development font-label-sm text-label-sm uppercase">En desarrollo</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Liquida</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">
+                                Plataforma de gestión financiera personal enfocada en la claridad visual de datos complejos.
+                            </p>
+<div class="text-primary font-label-sm text-label-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_16px_rgb(48,51,143,0.05)] flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide shot of an elegant web application dashboard displayed on a large high-resolution monitor. The UI is built with a sophisticated 12-column grid, showcasing data tables and minimalist typography. A soft desk lamp provides ambient light, creating a calm, authoritative atmosphere suitable for enterprise software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGiumsHMfNQwJh2wFG30CTtu_VHnjCcqopj2Cwn3W-nXlQKu-luGVEJUiFH0rTgsAYQqN9fq3R24zC3_L2D9d8tj6Uf4oy6h0q-iTZoKcbMKb3IchxNlHNdRHk1fnR3_-uUlqozsVFZ6m0YuNQzTC-IaQWFMdjr7QLOAQbOZuzLzCbzzqDrYw6OgSa_2-ekc9JW-62k8jF5uL33VtTGG4VPm8PujiHxZJTjBBbyUgaLv6ukSAtiJop2nY0Sk_t4oFdLe7pw5zGSG0"/>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<span class="inline-block px-3 py-1 rounded-full bg-status-active/10 text-status-active font-label-sm text-label-sm uppercase">Activo</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Koudt Web</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">
+                                Ecosistema corporativo principal. Sistema de diseño implementado y optimizado para alto rendimiento.
+                            </p>
+<div class="text-primary font-label-sm text-label-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_16px_rgb(48,51,143,0.05)] flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Concept art for a futuristic digital interface. Glowing typography and minimalist wireframes float in a dark void, softly illuminated by an ambient indigo light. The composition explores new paradigms in human-computer interaction, maintaining a clean, highly structured aesthetic despite the abstract nature of the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2ePS3tvuphtU-UP7KOp1h41hRlWi0yqpUwIexMIhKlnJoKBan1f5azBtQ6MeZ7Xf_zoc72uLB04wjuEGZrCgV4VgERRqPMUZyELefk_RR45fhJzQCSmOTIDvCG9X_n24DBUmMyUB1ZTETz9v4OFpI5dSEe_FMlBbd1Yopa8L5Lf5_PIC4_RsEbvwPd9NpZ4Awf8cEefx1yT-mDTdRz3CaY4MW7Qf2A7RITfAf0oGjvvTqRb2BUZlR6xsr_c65arbvS8BYi_dC5w"/>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<span class="inline-block px-3 py-1 rounded-full bg-lavender-soft text-status-exploration font-label-sm text-label-sm uppercase">Exploración</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Hello World</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">
+                                Laboratorio de ideas. Pruebas de concepto experimentales con nuevas tecnologías frontend.
+                            </p>
+<div class="text-primary font-label-sm text-label-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center md:hidden">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Ver todos los proyectos</a>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="w-full py-24 bg-surface relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/5 transform -skew-y-3 origin-top-left z-0"></div>
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center relative z-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6 max-w-2xl mx-auto">
+                    ¿Quieres conocer más sobre Koudt?
+                </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xl mx-auto">
+                    Conversemos sobre cómo podemos ayudar a construir tu próxima idea digital con enfoque en la claridad y el rendimiento.
+                </p>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-8 py-4 rounded-lg shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+                    Contactar ahora
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between gap-gutter bg-primary-container dark:bg-primary flat no shadows">
+<div class="font-headline-md text-headline-md font-bold text-on-primary">
+            Koudt
+        </div>
+<div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center">
+<a class="font-label-md text-label-md text-on-primary font-bold underline hover:text-on-primary transition-opacity duration-200" href="#">Inicio</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Proyectos</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Soporte</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-opacity duration-200" href="#">Términos</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-primary/80 mt-8 md:mt-0">
+            © 2026 Koudt. Todos los derechos reservados.
+        </div>
+</footer>
+</body></html>

@@ -1,0 +1,16 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  centered?: boolean;
+  className?: string;
+};
+
+const { eyebrow, title, text, centered = false, className = '' } = Astro.props;
+---
+<div class:list={['section-title', centered && 'section-title--center', className]}>
+  {eyebrow && <p class="section-title__eyebrow">{eyebrow}</p>}
+  <h2 class="section-title__heading">{title}</h2>
+  {text && <p class="section-title__text">{text}</p>}
+</div>

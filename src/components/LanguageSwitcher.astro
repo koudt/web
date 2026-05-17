@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../data/i18n';
+import { localeMeta, locales, ui } from '../data/i18n';
+
+type Props = {
+  locale: Locale;
+  alternates: Record<Locale, string>;
+};
+
+const { locale, alternates } = Astro.props;
+---
+<div class="language-switcher" aria-label={ui[locale].language}>
+  {locales.map((targetLocale) => (
+    <a
+      href={alternates[targetLocale]}
+      class:list={['language-switcher__link', locale === targetLocale && 'is-active']}
+      hreflang={localeMeta[targetLocale].htmlLang}
+      lang={localeMeta[targetLocale].htmlLang}
+      aria-current={locale === targetLocale ? 'page' : undefined}
+    >
+      {localeMeta[targetLocale].label}
+    </a>
+  ))}
+</div>

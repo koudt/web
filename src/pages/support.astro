@@ -1,0 +1,156 @@
+---
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import { buildAlternates, localizePath } from '../data/i18n';
+---
+<Layout
+  title="Soporte Koudt | Contacto y ayuda"
+  description="Contacta con Koudt para soporte, consultas, reportes de errores, privacidad o información sobre proyectos digitales."
+  path="/support/"
+  locale="es"
+  image="/assets/images/project-koudt-web.jpg"
+  alternates={buildAlternates('/support/')}
+  noindex={true}
+>
+  <main class="page-main">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="page-hero__content page-hero__content--center">
+        <h1>Soporte</h1>
+        <p class="page-hero__lead">
+          ¿Tienes una consulta sobre un proyecto, aplicación o servicio de Koudt? Estamos aquí para ayudarte.
+        </p>
+      </div>
+    </section>
+
+    <section class="support-shell container">
+      <article class="support-contact-card reveal" data-reveal>
+        <div class="support-contact-card__icon">
+          <span class="material-symbols-outlined">mail</span>
+        </div>
+        <p class="section-title__eyebrow">Canal oficial</p>
+        <a class="support-contact-card__email" href="mailto:hello.world@koudt.dev">hello.world@koudt.dev</a>
+        <Button href={localizePath('es', '/contact/')} variant="primary">Ir a contacto</Button>
+      </article>
+
+      <article class="contact-form-card reveal" data-reveal>
+        <h2>Formulario de soporte</h2>
+        <form class="contact-form" data-contact-form data-default-subject="soporte">
+          <div class="contact-form__field">
+            <label for="support-name">Nombre</label>
+            <input id="support-name" name="name" type="text" placeholder="Tu nombre completo" required />
+          </div>
+          <div class="contact-form__field">
+            <label for="support-email">Correo electrónico</label>
+            <input id="support-email" name="email" type="email" placeholder="tu@email.com" required />
+          </div>
+          <div class="contact-form__field">
+            <label for="support-subject">Asunto</label>
+            <div class="contact-form__select-wrap">
+              <select id="support-subject" name="subject" required>
+                <option value="">Selecciona un motivo</option>
+                <option value="soporte">Soporte de aplicaciones</option>
+                <option value="privacidad">Privacidad y datos</option>
+                <option value="proyectos">Proyectos y colaboración</option>
+                <option value="errores">Reportar errores</option>
+                <option value="otros">Otros</option>
+              </select>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </div>
+          </div>
+          <div class="contact-form__field">
+            <label for="support-message">Mensaje</label>
+            <textarea
+              id="support-message"
+              name="message"
+              rows="5"
+              placeholder="¿En qué podemos ayudarte?"
+              required
+            ></textarea>
+          </div>
+          <button class="btn btn--primary contact-form__submit" type="submit">
+            <span>Enviar mensaje</span>
+            <span class="material-symbols-outlined" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </article>
+    </section>
+
+    <section class="container section--compact">
+      <h2 class="section-heading reveal" data-reveal>Motivos de contacto</h2>
+      <div class="support-grid">
+        <article class="support-card reveal" data-reveal>
+          <div class="support-card__icon"><span class="material-symbols-outlined">app_shortcut</span></div>
+          <h3>Soporte de aplicaciones</h3>
+          <p>Consulta problemas de funcionamiento, errores, acceso, instalación o uso de alguna aplicación publicada por Koudt.</p>
+        </article>
+        <article class="support-card reveal" data-reveal>
+          <div class="support-card__icon"><span class="material-symbols-outlined">shield_lock</span></div>
+          <h3>Privacidad y datos</h3>
+          <p>Solicita información sobre el tratamiento de datos, eliminación de información o dudas relacionadas con privacidad.</p>
+        </article>
+        <article class="support-card reveal" data-reveal>
+          <div class="support-card__icon"><span class="material-symbols-outlined">handshake</span></div>
+          <h3>Proyectos y colaboración</h3>
+          <p>Envía consultas sobre proyectos, ideas, colaboraciones o información adicional sobre productos digitales.</p>
+        </article>
+        <article class="support-card reveal" data-reveal>
+          <div class="support-card__icon"><span class="material-symbols-outlined">bug_report</span></div>
+          <h3>Reportar errores</h3>
+          <p>Comunica errores técnicos, comportamientos inesperados o problemas encontrados en alguna herramienta o aplicación.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section--compact">
+      <div class="info-slab reveal" data-reveal>
+        <div class="info-slab__column">
+          <div class="info-slab__heading">
+            <span class="material-symbols-outlined">timer</span>
+            <h2>Tiempo de respuesta</h2>
+          </div>
+          <p>
+            Las solicitudes se revisan de forma manual. El tiempo de respuesta puede variar según la complejidad de la consulta, pero se hará el mayor esfuerzo por responder de manera clara y oportuna.
+          </p>
+        </div>
+        <div class="info-slab__column">
+          <div class="info-slab__heading">
+            <span class="material-symbols-outlined">info</span>
+            <h2>Información útil</h2>
+          </div>
+          <ul class="check-list">
+            <li>Nombre del proyecto o aplicación relacionada.</li>
+            <li>Descripción clara del problema o consulta.</li>
+            <li>Capturas de pantalla si corresponde.</li>
+            <li>Modelo de dispositivo y sistema operativo, si aplica.</li>
+            <li>Correo de contacto para responder la solicitud.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    const supportForm = document.querySelector('[data-contact-form]');
+    if (supportForm instanceof HTMLFormElement) {
+      supportForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(supportForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const subject = String(formData.get('subject') || 'soporte').trim();
+        const message = String(formData.get('message') || '').trim();
+        const labels = {
+          soporte: 'Soporte de aplicaciones',
+          privacidad: 'Privacidad y datos',
+          proyectos: 'Proyectos y colaboración',
+          errores: 'Reportar errores',
+          otros: 'Otros',
+        };
+        const subjectText = labels[subject] || 'Soporte Koudt';
+        const body = `Nombre: ${name}\nCorreo: ${email}\nAsunto: ${subjectText}\n\n${message}`;
+        window.location.href =
+          `mailto:hello.world@koudt.dev?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  </script>
+</Layout>

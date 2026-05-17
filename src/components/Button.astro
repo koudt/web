@@ -1,0 +1,43 @@
+---
+type Props = {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'chip';
+  ariaLabel?: string;
+  className?: string;
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  dataFilter?: string;
+};
+
+const {
+  href,
+  variant = 'primary',
+  ariaLabel,
+  className = '',
+  target,
+  rel,
+  type = 'button',
+  dataFilter,
+} = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, className].filter(Boolean).join(' ');
+---
+{
+  href ? (
+    <a
+      href={href}
+      class={classes}
+      aria-label={ariaLabel}
+      target={target}
+      rel={rel}
+      data-filter={dataFilter}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} aria-label={ariaLabel} type={type} data-filter={dataFilter}>
+      <slot />
+    </button>
+  )
+}

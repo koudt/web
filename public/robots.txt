@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koudt.dev/sitemap-index.xml

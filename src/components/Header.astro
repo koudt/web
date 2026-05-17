@@ -1,0 +1,83 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { Locale } from '../data/i18n';
+import { getHeaderItems, ui } from '../data/i18n';
+
+type Props = {
+  currentPath: string;
+  locale: Locale;
+  alternates: Record<Locale, string>;
+};
+
+const { currentPath, locale, alternates } = Astro.props;
+const items = getHeaderItems(locale);
+
+const isActive = (href: string) => currentPath === href;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href={items[0].href} class="site-header__brand" aria-label="Koudt home">
+      <img
+        src={`${import.meta.env.BASE_URL}assets/images/logo.png`}
+        alt="Logo de Koudt"
+        class="site-brand__mark"
+        width="40"
+        height="40"
+      />
+      <span class="site-brand__word">Koudt</span>
+    </a>
+
+    <nav class="site-nav" aria-label={locale === 'es' ? 'Principal' : 'Primary'}>
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            class:list={['site-nav__link', isActive(item.href) && 'is-active']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <LanguageSwitcher locale={locale} alternates={alternates} />
+      <a
+        href={items[3].href}
+        class="btn btn--primary site-header__cta"
+        aria-label={ui[locale].contact}
+      >
+        {ui[locale].contact}
+      </a>
+
+      <details class="mobile-menu">
+        <summary
+          class="mobile-menu__toggle"
+          aria-label={locale === 'es' ? 'Abrir menú de navegación' : 'Open navigation menu'}
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </summary>
+        <div class="mobile-menu__panel">
+          <nav class="mobile-menu__nav" aria-label={locale === 'es' ? 'Principal móvil' : 'Mobile primary'}>
+            {
+              items.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={['mobile-menu__link', isActive(item.href) && 'is-active']}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+            <LanguageSwitcher locale={locale} alternates={alternates} />
+            <a href={items[3].href} class="btn btn--primary mobile-menu__cta">
+              {ui[locale].contact}
+            </a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

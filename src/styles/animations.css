@@ -1,0 +1,71 @@
+@keyframes loaderFade {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes pulseMark {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 32px rgba(72, 76, 168, 0.12);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 18px 48px rgba(72, 76, 168, 0.18);
+  }
+}
+
+@keyframes fadeLift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-shell.is-loading .site-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-shell:not(.is-loading) .site-loader {
+  animation: loaderFade 260ms ease forwards;
+}
+
+.page-shell:not(.is-loading) .page-fade {
+  opacity: 1;
+}
+
+.site-loader__mark {
+  animation: pulseMark 1.2s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.reveal.is-visible {
+  animation: fadeLift 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__mark,
+  .reveal,
+  .reveal.is-visible,
+  .page-shell:not(.is-loading) .site-loader {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,99 @@
+---
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { buildAlternates, localizePath } from '../data/i18n';
+import { projects, getProjectPath, projectStatusLabels } from '../data/projects';
+
+const projectSchemas = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Proyectos Koudt',
+  description:
+    'Explora los proyectos digitales de Koudt: aplicaciones móviles, herramientas web, experimentos tecnológicos y productos en desarrollo.',
+  inLanguage: 'es',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://koudt.dev${getProjectPath('es', project.slug)}`,
+      name: project.name,
+    })),
+  },
+};
+---
+<Layout
+  title="Proyectos Koudt | Apps, herramientas y experimentos digitales"
+  description="Explora los proyectos digitales de Koudt: aplicaciones móviles, herramientas web, experimentos tecnológicos y productos en desarrollo."
+  path="/projects/"
+  locale="es"
+  image="/assets/images/project-koudt-web.jpg"
+  alternates={buildAlternates('/projects/')}
+  jsonLd={projectSchemas}
+>
+  <main class="page-main page-main--projects">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="page-hero__content">
+        <h1>Proyectos Koudt</h1>
+        <p class="page-hero__lead">
+          Una colección de aplicaciones, herramientas y experimentos digitales creados bajo la marca Koudt.
+        </p>
+        <p class="page-hero__body">
+          Cada proyecto nace con una idea simple: crear algo útil, claro y fácil de usar. Algunos productos están en desarrollo, otros en exploración y otros disponibles públicamente.
+        </p>
+      </div>
+    </section>
+
+    <section class="container section--compact">
+      <div class="filter-bar" data-project-filters>
+        <Button variant="chip" dataFilter="Todos" className="is-selected">Todos</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.development.es}>En desarrollo</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.active.es}>Activos</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.exploration.es}>Experimentos</Button>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="projects-grid projects-grid--detailed" data-project-grid>
+        {projects.map((project) => <ProjectCard project={project} locale="es" detailed={true} />)}
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="cta-panel cta-panel--boxed reveal" data-reveal>
+          <h2>Los proyectos evolucionan constantemente.</h2>
+          <p>
+            Koudt está en construcción permanente. Nuevas ideas, aplicaciones y herramientas se irán sumando con el tiempo.
+          </p>
+          <Button href={localizePath('es', '/contact/')} variant="primary">Escribir a Koudt</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    const filtersRoot = document.querySelector('[data-project-filters]');
+    const cards = Array.from(document.querySelectorAll('[data-project-grid] [data-status]'));
+
+    filtersRoot?.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-filter]') : null;
+      if (!target) return;
+
+      const filter = target.getAttribute('data-filter');
+      const buttons = filtersRoot.querySelectorAll('[data-filter]');
+
+      buttons.forEach((button) => {
+        button.classList.toggle('is-selected', button === target);
+        button.setAttribute('aria-pressed', String(button === target));
+      });
+
+      cards.forEach((card) => {
+        const status = card.getAttribute('data-status');
+        const shouldShow = filter === 'Todos' || status === filter;
+        card.toggleAttribute('hidden', !shouldShow);
+      });
+    });
+  </script>
+</Layout>

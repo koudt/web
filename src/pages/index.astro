@@ -1,0 +1,160 @@
+---
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { buildAlternates, localizePath } from '../data/i18n';
+import { projects } from '../data/projects';
+
+const featuredProjects = projects;
+---
+<Layout
+  title="Koudt | Productos digitales, aplicaciones y herramientas web"
+  description="Koudt es una marca personal enfocada en crear aplicaciones, herramientas web y productos digitales simples, útiles y con propósito."
+  path="/"
+  locale="es"
+  image="/assets/images/hero-workspace.jpg"
+  alternates={buildAlternates('/')}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Brand',
+    name: 'Koudt',
+    url: 'https://koudt.dev',
+    slogan: 'Productos digitales, aplicaciones y herramientas web.',
+  }}
+>
+  <main>
+    <section class="hero container reveal" data-reveal>
+      <div class="hero__copy">
+        <h1>Koudt crea productos digitales simples, útiles y con propósito.</h1>
+        <p class="hero__lead">
+          Una marca personal para construir aplicaciones, herramientas web y experiencias digitales pensadas para resolver problemas reales con tecnología clara, funcional y accesible.
+        </p>
+        <div class="hero__actions">
+          <Button href={localizePath('es', '/projects/')} variant="primary">Ver proyectos</Button>
+          <Button href={localizePath('es', '/contact/')} variant="secondary">Contactar</Button>
+        </div>
+        <p class="hero__supporting">
+          Apps móviles, herramientas web, productos digitales y experimentos tecnológicos desde una sola marca.
+        </p>
+      </div>
+
+      <div class="hero__media">
+        <img
+          src={`${import.meta.env.BASE_URL}assets/images/hero-workspace.jpg`}
+          alt="Espacio de trabajo digital minimalista con laptop y composiciones de interfaz en tonos lavanda e índigo."
+          width="512"
+          height="512"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <SectionTitle
+          title="Una marca para construir, probar y lanzar ideas digitales."
+          text="Koudt nace como un espacio para transformar ideas en productos digitales reales. Aquí se reúnen aplicaciones móviles, plataformas web, herramientas de productividad, proyectos experimentales y soluciones creadas con enfoque práctico, diseño simple y tecnología moderna."
+          eyebrow="¿Qué es Koudt?"
+        />
+
+        <div class="bento-grid">
+          <article class="feature-card feature-card--wide reveal" data-reveal>
+            <div class="feature-card__icon"><span class="material-symbols-outlined">smartphone</span></div>
+            <h3>Aplicaciones móviles</h3>
+            <p>
+              Proyectos pensados para funcionar en el día a día, con interfaces claras, rendimiento estable y una experiencia simple para el usuario.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-reveal>
+            <div class="feature-card__icon"><span class="material-symbols-outlined">web</span></div>
+            <h3>Herramientas web</h3>
+            <p>
+              Soluciones ligeras, rápidas y accesibles desde cualquier navegador, creadas para facilitar procesos, organizar información o mejorar flujos de trabajo.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card--full reveal" data-reveal>
+            <div class="feature-card__content">
+              <div class="feature-card__icon"><span class="material-symbols-outlined">layers</span></div>
+              <h3>Productos digitales</h3>
+              <p>
+                Ideas convertidas en productos listos para evolucionar, probarse con usuarios reales y crecer según sus necesidades.
+              </p>
+            </div>
+            <div class="feature-card__image">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/images/what-is-koudt.jpg`}
+                alt="Composición geométrica limpia que representa arquitectura digital en tonos suaves."
+                width="512"
+                height="512"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          title="Tecnología clara. Diseño simple. Resultados útiles."
+          text="Koudt no busca complicar lo que puede ser simple. Cada proyecto se construye con una visión práctica: resolver una necesidad concreta, presentar una experiencia agradable y mantener una base técnica preparada para crecer."
+          centered={true}
+        />
+
+        <div class="values-grid">
+          <article class="value-card reveal" data-reveal>
+            <span class="material-symbols-outlined">check_circle</span>
+            <h3>Simple</h3>
+            <p>Interfaces limpias, fáciles de entender y sin fricción innecesaria.</p>
+          </article>
+          <article class="value-card reveal" data-reveal>
+            <span class="material-symbols-outlined">build</span>
+            <h3>Funcional</h3>
+            <p>Cada elemento debe tener un propósito claro dentro de la experiencia.</p>
+          </article>
+          <article class="value-card reveal" data-reveal>
+            <span class="material-symbols-outlined">trending_up</span>
+            <h3>Escalable</h3>
+            <p>Los proyectos se piensan para empezar pequeños y crecer con orden.</p>
+          </article>
+          <article class="value-card reveal" data-reveal>
+            <span class="material-symbols-outlined">shield</span>
+            <h3>Confiable</h3>
+            <p>La estabilidad, la privacidad y la claridad son parte esencial de cada producto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--gray">
+      <div class="container">
+        <SectionTitle
+          title="Proyectos en desarrollo"
+          text="Explora las ideas, aplicaciones y herramientas que forman parte del ecosistema Koudt."
+        />
+
+        <div class="featured-projects">
+          {featuredProjects.map((project) => <ProjectCard project={project} locale="es" />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta-panel reveal" data-reveal>
+          <h2>¿Quieres conocer más sobre Koudt?</h2>
+          <p>
+            Si tienes una consulta, necesitas soporte o quieres conversar sobre un proyecto, puedes escribir directamente al correo oficial.
+          </p>
+          <Button href={localizePath('es', '/contact/')} variant="primary">
+            Escribir a hello.world@koudt.dev
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
