@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+import cloudflare from '@astrojs/cloudflare';
+
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
@@ -8,6 +10,7 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
+
   integrations: [
     sitemap({
       filter: (page) =>
@@ -23,4 +26,6 @@ export default defineConfig({
         ].some((pathname) => page.endsWith(pathname)),
     }),
   ],
+
+  adapter: cloudflare(),
 });
