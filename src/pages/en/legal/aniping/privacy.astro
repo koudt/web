@@ -1,0 +1,10 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import LegalDocument from '../../../../components/LegalDocument.astro';
+import { composePrivacy } from '../../../../data/legal/compose';
+import { buildAlternates } from '../../../../data/i18n';
+const sections = composePrivacy('aniping');
+---
+<Layout title="Aniping Privacy Policy | Koudt" description="What data Aniping collects, how we use automated recommendations, and your rights over your information." path="/en/legal/aniping/privacy/" locale="en" type="article" image="/assets/images/project-koudt-web.jpg" alternates={buildAlternates('/legal/aniping/privacy/')}>
+  <main id="main" class="page-main"><section class="container terms-hero reveal" data-reveal><div class="terms-hero__copy"><h1>Aniping Privacy Policy</h1><p class="page-hero__lead">Last updated: August 21, 2026</p></div></section><LegalDocument sections={sections} locale="en" tocTitle="Table of contents" tocLabel="Privacy table of contents" cardClass="terms-card" /></main>
+</Layout>

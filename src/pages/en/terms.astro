@@ -1,75 +1,21 @@
 ---
 import Layout from '../../components/Layout.astro';
+import LegalDocument from '../../components/LegalDocument.astro';
+import { composeTerms } from '../../data/legal/compose';
 import { buildAlternates } from '../../data/i18n';
 
-const sections = [
-  ['1. Identification', 'Koudt is a personal brand used to develop, publish, and present digital projects, applications, web tools, technological products, and related content. For inquiries, support, or official communications, the user may write to hello.world@koudt.dev.'],
-  ['2. Use of the site', 'The user agrees to use the website and Koudt projects lawfully, responsibly, and respectfully. The services must not be used for illegal, abusive, fraudulent, harmful activities or activities that may affect the normal functioning of the platform.'],
-  ['3. Availability', 'Koudt seeks to keep its sites, applications, and services available and functioning correctly. However, it does not guarantee continuous availability, absence of errors, interruptions, or technical failures. Services may be modified, suspended, or discontinued at any time.'],
-  ['4. Projects in development', 'Some projects presented by Koudt may be in development, testing, beta, or exploration stages. This means they may change, contain errors, limit features, or not be permanently available.'],
-  ['5. Intellectual property', 'All names, designs, texts, interfaces, logos, visual elements, code, structure, content, and materials published on this site belong to Koudt or are used with the appropriate authorization, unless otherwise stated. Copying, modifying, distributing, or exploiting these elements without prior authorization is not permitted.'],
-  ['6. Use of brands and content', 'The name Koudt, its graphic elements, and any associated visual identity may not be used in a way that creates confusion, false attribution, impersonation, or the appearance of an official relationship without express authorization.'],
-  ['7. External links', 'The site may include links to external platforms, repositories, app stores, third-party services, or related sites. Koudt does not control or take responsibility for the content, availability, security, or policies of those external sites.'],
-  ['8. Limitation of liability', 'Koudt shall not be liable for direct or indirect damages, incidental damages, loss of information, interruptions, technical errors, decisions made by the user based on the site content, or any consequence arising from the use or inability to use its projects, within the limits permitted by applicable law.'],
-  ['9. Presented information', 'The information published on the site is provided for informational purposes and may change without prior notice. Although efforts are made to keep the content updated, it is not guaranteed that all information is complete, accurate, or permanently current.'],
-  ['10. Applications and services', 'Applications or tools developed by Koudt may have additional terms, specific policies, or their own technical requirements. If specific terms exist for an application, they will complement these terms.'],
-  ['11. Accounts, access, and data', 'If any Koudt project requires registration, authentication, or account use, the user will be responsible for maintaining the confidentiality of their credentials and for the use made from their account.'],
-  ['12. Support', 'Koudt may offer support through the email hello.world@koudt.dev. Submitting a request does not guarantee an immediate response or mandatory resolution of every case, although every effort will be made to address reasonable inquiries.'],
-  ['13. Changes to the terms', 'Koudt may update these Terms and Conditions when necessary due to changes in its projects, services, legal requirements, or internal practices. The current version will be available on this page.'],
-  ['14. Termination or suspension', 'Koudt reserves the right to suspend, limit, or terminate access to any project, site, or service in case of misuse, breach of these terms, security risks, or operational reasons.'],
-  ['15. Applicable law', 'These terms shall be interpreted according to the rules applicable under the jurisdiction corresponding to the project owner, unless mandatory law provides otherwise.'],
-  ['16. Contact', 'For any questions about these Terms and Conditions, you can write to hello.world@koudt.dev.'],
-];
+const sections = composeTerms('master');
 ---
 <Layout
-  title="Terms and conditions | Koudt"
-  description="Review the terms and conditions for the use of the website, applications, projects, and services published under the Koudt brand."
+  title="Terms and Conditions | Koudt"
+  description="Terms of use for koudt.dev, Aniping and Saldados: accounts, content, future subscriptions and applicable law."
   path="/en/terms/"
   locale="en"
   type="article"
   alternates={buildAlternates('/terms/')}
-  noindex={true}
 >
-  <main class="page-main">
-    <section class="container terms-hero reveal" data-reveal>
-      <div class="terms-hero__copy">
-        <h1>Terms and conditions</h1>
-        <p class="page-hero__lead">Last updated: May 17, 2026</p>
-        <p class="page-hero__body">
-          These Terms and Conditions govern access to and use of the koudt.dev website, as well as the projects, applications, content, or services published under the Koudt brand. By using this site or any related services, the user accepts these terms.
-        </p>
-      </div>
-    </section>
-
-    <section class="container terms-layout">
-      <aside class="terms-toc reveal" data-reveal>
-        <div class="terms-toc__inner">
-          <h2>Table of contents</h2>
-          <nav aria-label="Terms table of contents">
-            {
-              sections.map(([heading], index) => (
-                <a href={`#term-${index + 1}`}>{heading}</a>
-              ))
-            }
-          </nav>
-        </div>
-      </aside>
-
-      <article class="terms-card reveal" data-reveal>
-        {sections.map(([heading, body], index) => (
-          <section id={`term-${index + 1}`} class="legal-section">
-            <h2>{heading}</h2>
-            <p>{body}</p>
-          </section>
-        ))}
-
-        <section class="legal-section legal-section--note">
-          <h2>Note</h2>
-          <p>
-            These terms are general in nature and may be supplemented with specific conditions depending on each application, product, or service published by Koudt.
-          </p>
-        </section>
-      </article>
-    </section>
+  <main id="main" class="page-main">
+    <section class="container terms-hero reveal" data-reveal><div class="terms-hero__copy"><h1>Terms and conditions</h1><p class="page-hero__lead">Last updated: August 21, 2026</p><p class="page-hero__body">These Terms and Conditions govern access to and use of the koudt.dev website, as well as the projects, applications, content, or services published under the Koudt brand. By using this site or any related services, the user accepts these terms.</p></div></section>
+    <LegalDocument sections={sections} locale="en" tocTitle="Table of contents" tocLabel="Terms table of contents" cardClass="terms-card" />
   </main>
 </Layout>

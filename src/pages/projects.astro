@@ -24,7 +24,7 @@ const projectSchemas = {
 };
 ---
 <Layout
-  title="Proyectos Koudt | Apps, herramientas y experimentos digitales"
+  title="Proyectos Koudt | Apps y herramientas digitales"
   description="Explora los proyectos digitales de Koudt: aplicaciones móviles, herramientas web, experimentos tecnológicos y productos en desarrollo."
   path="/projects/"
   locale="es"
@@ -32,7 +32,7 @@ const projectSchemas = {
   alternates={buildAlternates('/projects/')}
   jsonLd={projectSchemas}
 >
-  <main class="page-main page-main--projects">
+  <main id="main" class="page-main page-main--projects">
     <section class="page-hero container reveal" data-reveal>
       <div class="page-hero__content">
         <h1>Proyectos Koudt</h1>
@@ -46,11 +46,11 @@ const projectSchemas = {
     </section>
 
     <section class="container section--compact">
-      <div class="filter-bar" data-project-filters>
-        <Button variant="chip" dataFilter="Todos" className="is-selected">Todos</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.development.es}>En desarrollo</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.active.es}>Activos</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.exploration.es}>Experimentos</Button>
+      <div class="filter-bar" data-project-filters role="group" aria-label="Filtrar proyectos por estado">
+        <Button variant="chip" dataFilter="Todos" className="is-selected" ariaPressed="true">Todos</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.development.es} ariaPressed="false">En desarrollo</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.active.es} ariaPressed="false">Activos</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.exploration.es} ariaPressed="false">Experimentos</Button>
       </div>
     </section>
 

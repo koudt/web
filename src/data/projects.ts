@@ -11,6 +11,7 @@ export type Project = {
   kind: ProjectKind;
   status: ProjectStatus;
   name: string;
+  summary: LocalizedValue<string>;
   description: LocalizedValue<string>;
   features: LocalizedValue<string[]>;
   tech: string[];
@@ -41,37 +42,47 @@ export const projects: Project[] = [
     kind: 'software',
     status: 'development',
     name: 'Liquida',
+    summary: {
+      es: 'Cobranza de campo sin cuaderno: registra pagos al toque, incluso sin internet.',
+      en: 'Field collections without the notebook: log payments on the spot, even offline.',
+    },
     description: {
-      es: 'Liquida es una aplicación móvil enfocada en ayudar a las personas a organizar sus finanzas personales de manera simple. El objetivo es permitir el registro de ingresos, gastos y movimientos sin complicaciones, priorizando una experiencia clara y rápida.',
-      en: 'Liquida is a mobile application focused on helping people organize their personal finances in a simple way. The goal is to allow income, expense, and transaction tracking without complications, prioritizing a clear and fast experience.',
+      es: 'Se acabó el cuaderno de cobros y las cuentas por WhatsApp. Liquida le da a tu negocio una app para que tus cobradores registren pagos parciales al toque —con foto de respaldo y funciona sin internet— y un panel web donde ves saldos reales, comprobantes y el rendimiento de cada cobrador. Cobra sin enredarte.',
+      en: "No more collections notebook, no more chasing payments over WhatsApp. Liquida gives your business a field app so your collectors log partial payments on the spot — with photo backup, even offline — plus a web dashboard where you see real balances, receipts, and how each collector is performing. Collect without the mess.",
     },
     features: {
       es: [
-        'Registro de ingresos y gastos.',
-        'Organización visual de movimientos.',
-        'Interfaz simple para uso diario.',
-        'Pensada para dispositivos móviles.',
+        'Registra un pago en el campo en segundos, incluso sin internet — se sincroniza solo cuando vuelve la señal.',
+        'Cada pago queda con foto de respaldo, así nunca es tu palabra contra la del cliente.',
+        'Comprobante al instante, listo para compartir por WhatsApp.',
+        'Panel web con el saldo real de cada cliente y el rendimiento de cada cobrador.',
+        'Pensado para negocios reales: botones grandes, sin curva de aprendizaje técnica.',
       ],
       en: [
-        'Income and expense tracking.',
-        'Visual organization of transactions.',
-        'Simple interface for everyday use.',
-        'Designed for mobile devices.',
+        "Log a field payment in seconds, even offline — it syncs on its own once you're back online.",
+        "Every payment gets a photo backup, so it's never your word against the customer's.",
+        'Instant receipts, ready to share over WhatsApp.',
+        "A web dashboard showing every customer's real balance and how each collector is doing.",
+        'Built for real businesses: big buttons, no technical learning curve.',
       ],
     },
-    tech: ['React Native', 'Expo', 'TypeScript'],
+    tech: ['React Native', 'Expo', 'React', 'Laravel'],
     image: '/assets/images/project-liquida.jpg',
     imageAlt: {
-      es: 'Interfaz financiera minimalista en un teléfono móvil con gráficos y tonos índigo.',
-      en: 'Minimal financial interface on a mobile phone with charts and indigo tones.',
+      es: 'Panel de control con gráfico de barras mostrando saldos y movimientos en tonos azules.',
+      en: 'Dashboard panel showing a bar chart of balances and activity in blue tones.',
     },
-    icon: 'account_balance_wallet',
+    icon: 'payments',
   },
   {
     slug: 'koudt-web',
     kind: 'website',
     status: 'active',
     name: 'Koudt Web',
+    summary: {
+      es: 'El sitio oficial de Koudt: proyectos, apps y contacto en un solo lugar.',
+      en: "Koudt's official site: projects, apps, and contact in one place.",
+    },
     description: {
       es: 'Koudt Web es el sitio oficial de la marca. Funciona como punto de contacto, portafolio de proyectos, página de soporte y espacio institucional para presentar las iniciativas digitales creadas bajo Koudt.',
       en: 'Koudt Web is the official site of the brand. It works as a contact point, project portfolio, support page, and institutional space to present the digital initiatives created under Koudt.',
@@ -98,37 +109,6 @@ export const projects: Project[] = [
     },
     icon: 'language',
     externalHref: '/',
-  },
-  {
-    slug: 'hello-world',
-    kind: 'creative-work',
-    status: 'exploration',
-    name: 'Hello World',
-    description: {
-      es: 'Hello World es un espacio para experimentar con ideas iniciales, prototipos, conceptos visuales y pruebas técnicas antes de convertirlas en productos más completos.',
-      en: 'Hello World is a space to experiment with early ideas, prototypes, visual concepts, and technical tests before turning them into more complete products.',
-    },
-    features: {
-      es: [
-        'Prototipos rápidos.',
-        'Exploración de ideas digitales.',
-        'Pruebas de diseño y tecnología.',
-        'Base para futuros productos.',
-      ],
-      en: [
-        'Rapid prototypes.',
-        'Exploration of digital ideas.',
-        'Design and technology testing.',
-        'Foundation for future products.',
-      ],
-    },
-    tech: ['Design', 'Web', 'Experimental software'],
-    image: '/assets/images/project-hello-world.jpg',
-    imageAlt: {
-      es: 'Concepto visual futurista con tipografía luminosa y wireframes flotantes.',
-      en: 'Futuristic visual concept with luminous typography and floating wireframes.',
-    },
-    icon: 'science',
   },
 ];
 

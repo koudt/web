@@ -1,0 +1,15 @@
+# Koudt
+
+Koudt crea productos digitales propios y publica información sobre sus aplicaciones y proyectos.
+
+## Apps
+
+- Koudt: sitio principal y catálogo de productos. [Apps](/apps/)
+- Aniping: rastreador de anime con alertas de nuevos episodios, calendario y recomendaciones. [Aniping](/apps/aniping/)
+- Saldados: libreta digital para controlar préstamos personales, pagos y recordatorios. [Saldados](/apps/saldados/)
+- [Proyectos](/projects/)
+
+## Legal
+
+- [Política de privacidad](/privacy/)
+- [Términos y condiciones](/terms/)

@@ -1,0 +1,33 @@
+---
+import type { LegalSection } from '../data/legal/types';
+
+type Props = {
+  sections: LegalSection[];
+  locale: 'es' | 'en';
+  tocLabel: string;
+  tocTitle: string;
+  cardClass: 'legal-card' | 'terms-card';
+};
+
+const { sections, locale, tocLabel, tocTitle, cardClass } = Astro.props;
+---
+
+<section class="container terms-layout">
+  <aside class="terms-toc">
+    <div class="terms-toc__inner">
+      <h2>{tocTitle}</h2>
+      <nav aria-label={tocLabel}>
+        {sections.map((section, index) => <a href={`#${section.id}`}>{index + 1}. {section.heading[locale]}</a>)}
+      </nav>
+    </div>
+  </aside>
+  <article class={cardClass}>
+    <slot />
+    {sections.map((section, index) => (
+      <section id={section.id} class="legal-section">
+        <h2>{index + 1}. {section.heading[locale]}</h2>
+        {section.blocks.map((block) => block.type === 'p' ? <p>{block[locale]}</p> : <ul>{block[locale].map((item) => <li>{item}</li>)}</ul>)}
+      </section>
+    ))}
+  </article>
+</section>

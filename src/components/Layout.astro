@@ -85,6 +85,16 @@ const schemas = [...baseSchemas, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
 <!doctype html>
 <html lang={localeMeta[locale].htmlLang}>
   <head>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('koudt-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -106,6 +116,7 @@ const schemas = [...baseSchemas, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
     <link rel="icon" type="image/png" href={`${baseUrl}assets/images/logo.png`} />
     <link rel="apple-touch-icon" href={`${baseUrl}assets/images/logo.png`} />
     <link rel="manifest" href={`${baseUrl}site.webmanifest`} />
+    <link rel="preload" as="font" type="font/woff2" href={`${baseUrl}fonts/inter-variable.woff2`} crossorigin />
     <meta name="theme-color" content="#484CA8" />
     <meta property="og:locale" content={localeMeta[locale].ogLocale} />
     <meta property="og:type" content={type} />
@@ -122,11 +133,12 @@ const schemas = [...baseSchemas, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap"
     />
     {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
   </head>
   <body class="page-shell is-loading">
+    <a href="#main" class="skip-link">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <div class="scroll-progress" aria-hidden="true">
       <span class="scroll-progress__bar" data-scroll-progress></span>
     </div>

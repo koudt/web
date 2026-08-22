@@ -1,7 +1,19 @@
 ---
 import Layout from '../../components/Layout.astro';
 import Button from '../../components/Button.astro';
+import ContactForm from '../../components/ContactForm.astro';
 import { buildAlternates, localizePath } from '../../data/i18n';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Application support', acceptedAnswer: { '@type': 'Answer', text: 'Ask about issues with operation, bugs, access, installation, or use of any application published by Koudt.' } },
+    { '@type': 'Question', name: 'Privacy and data', acceptedAnswer: { '@type': 'Answer', text: 'Request information about data processing, information deletion, or questions related to privacy.' } },
+    { '@type': 'Question', name: 'Projects and collaboration', acceptedAnswer: { '@type': 'Answer', text: 'Send questions about projects, ideas, collaborations, or additional information about digital products.' } },
+    { '@type': 'Question', name: 'Report errors', acceptedAnswer: { '@type': 'Answer', text: 'Communicate technical errors, unexpected behavior, or issues found in any tool or application.' } },
+  ],
+};
 ---
 <Layout
   title="Koudt Support | Contact and help"
@@ -10,9 +22,9 @@ import { buildAlternates, localizePath } from '../../data/i18n';
   locale="en"
   image="/assets/images/project-koudt-web.jpg"
   alternates={buildAlternates('/support/')}
-  noindex={true}
+  jsonLd={jsonLd}
 >
-  <main class="page-main">
+  <main id="main" class="page-main">
     <section class="page-hero container reveal" data-reveal>
       <div class="page-hero__content page-hero__content--center">
         <h1>Support</h1>
@@ -34,44 +46,7 @@ import { buildAlternates, localizePath } from '../../data/i18n';
 
       <article class="contact-form-card reveal" data-reveal>
         <h2>Support form</h2>
-        <form class="contact-form" data-contact-form data-default-subject="soporte">
-          <div class="contact-form__field">
-            <label for="support-name">Name</label>
-            <input id="support-name" name="name" type="text" placeholder="Your full name" required />
-          </div>
-          <div class="contact-form__field">
-            <label for="support-email">Email address</label>
-            <input id="support-email" name="email" type="email" placeholder="you@email.com" required />
-          </div>
-          <div class="contact-form__field">
-            <label for="support-subject">Subject</label>
-            <div class="contact-form__select-wrap">
-              <select id="support-subject" name="subject" required>
-                <option value="">Select a reason</option>
-                <option value="soporte">Application support</option>
-                <option value="privacidad">Privacy and data</option>
-                <option value="proyectos">Projects and collaboration</option>
-                <option value="errores">Report errors</option>
-                <option value="otros">Other</option>
-              </select>
-              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-            </div>
-          </div>
-          <div class="contact-form__field">
-            <label for="support-message">Message</label>
-            <textarea
-              id="support-message"
-              name="message"
-              rows="5"
-              placeholder="How can we help you?"
-              required
-            ></textarea>
-          </div>
-          <button class="btn btn--primary contact-form__submit" type="submit">
-            <span>Send message</span>
-            <span class="material-symbols-outlined" aria-hidden="true">send</span>
-          </button>
-        </form>
+        <ContactForm locale="en" idPrefix="support" defaultSubject="soporte" />
       </article>
     </section>
 
@@ -129,28 +104,4 @@ import { buildAlternates, localizePath } from '../../data/i18n';
     </section>
   </main>
 
-  <script is:inline>
-    const supportForm = document.querySelector('[data-contact-form]');
-    if (supportForm instanceof HTMLFormElement) {
-      supportForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const formData = new FormData(supportForm);
-        const name = String(formData.get('name') || '').trim();
-        const email = String(formData.get('email') || '').trim();
-        const subject = String(formData.get('subject') || 'soporte').trim();
-        const message = String(formData.get('message') || '').trim();
-        const labels = {
-          soporte: 'Application support',
-          privacidad: 'Privacy and data',
-          proyectos: 'Projects and collaboration',
-          errores: 'Report errors',
-          otros: 'Other',
-        };
-        const subjectText = labels[subject] || 'Koudt Support';
-        const body = `Name: ${name}\nEmail: ${email}\nSubject: ${subjectText}\n\n${message}`;
-        window.location.href =
-          `mailto:hello.world@koudt.dev?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(body)}`;
-      });
-    }
-  </script>
 </Layout>

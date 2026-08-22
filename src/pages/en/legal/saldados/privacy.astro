@@ -1,0 +1,10 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import LegalDocument from '../../../../components/LegalDocument.astro';
+import { composePrivacy } from '../../../../data/legal/compose';
+import { buildAlternates } from '../../../../data/i18n';
+const sections = composePrivacy('saldados');
+---
+<Layout title="Saldados Privacy Policy | Koudt" description="What data Saldados collects, how we handle loans and the third-party data you enter, and your rights." path="/en/legal/saldados/privacy/" locale="en" type="article" image="/assets/images/project-koudt-web.jpg" alternates={buildAlternates('/legal/saldados/privacy/')}>
+  <main id="main" class="page-main"><section class="container terms-hero reveal" data-reveal><div class="terms-hero__copy"><h1>Saldados Privacy Policy</h1><p class="page-hero__lead">Last updated: August 21, 2026</p></div></section><LegalDocument sections={sections} locale="en" tocTitle="Table of contents" tocLabel="Privacy table of contents" cardClass="terms-card" /></main>
+</Layout>

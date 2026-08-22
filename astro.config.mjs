@@ -9,18 +9,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [
-    sitemap({
-      filter: (page) =>
-        ![
-          '/contact/',
-          '/support/',
-          '/privacy/',
-          '/terms/',
-          '/en/contact/',
-          '/en/support/',
-          '/en/privacy/',
-          '/en/terms/',
-        ].some((pathname) => page.endsWith(pathname)),
-    }),
+    sitemap(),
   ],
 });

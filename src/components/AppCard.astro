@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import type { Locale } from '../data/i18n';
+import type { AppProduct } from '../data/apps';
+import { getAppPath } from '../data/apps';
+
+type Props = { app: AppProduct; locale: Locale; detailed?: boolean };
+const { app, locale } = Astro.props;
+const iosLabel = locale === 'es' ? 'Disponible en iOS' : 'Available on iOS';
+const androidLabel = locale === 'es' ? 'Android en camino' : 'Android coming soon';
+---
+<article class="app-card reveal" data-reveal style={`--app-accent: ${app.accent}`}>
+  <div class="app-card__media"><PhoneFrame src={app.screenshots[0]} alt={`${app.name} screenshot`} /></div>
+  <div class="app-card__body">
+    <div class="app-card__identity"><img src={`${import.meta.env.BASE_URL}${app.icon.replace(/^\//, '')}`} alt="" width="56" height="56" /><div><h3>{app.name}</h3><p>{app.tagline[locale]}</p></div></div>
+    <div class="app-card__platforms"><span class="status-pill status--active">{iosLabel}</span><span class="status-pill status--exploration">{androidLabel}</span></div>
+    <p class="app-card__description">{app.summary[locale]}</p>
+    <div class="project-card__tags">{app.tech.map((tech) => <span class="tech-tag">{tech}</span>)}</div>
+    <div class="project-card__actions"><Button href={getAppPath(locale, app.slug)} variant="primary">{locale === 'es' ? 'Ver app' : 'View app'}</Button><Button href={app.appStoreUrl} variant="secondary" target="_blank" rel="noopener noreferrer">{locale === 'es' ? 'Abrir en App Store' : 'Open in App Store'}</Button></div>
+  </div>
+</article>

@@ -32,7 +32,7 @@ const projectSchemas = {
   alternates={buildAlternates('/projects/')}
   jsonLd={projectSchemas}
 >
-  <main class="page-main page-main--projects">
+  <main id="main" class="page-main page-main--projects">
     <section class="page-hero container reveal" data-reveal>
       <div class="page-hero__content">
         <h1>Koudt Projects</h1>
@@ -46,11 +46,11 @@ const projectSchemas = {
     </section>
 
     <section class="container section--compact">
-      <div class="filter-bar" data-project-filters>
-        <Button variant="chip" dataFilter="All" className="is-selected">All</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.development.en}>In development</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.active.en}>Active</Button>
-        <Button variant="chip" dataFilter={projectStatusLabels.exploration.en}>Experiments</Button>
+      <div class="filter-bar" data-project-filters role="group" aria-label="Filter projects by status">
+        <Button variant="chip" dataFilter="All" className="is-selected" ariaPressed="true">All</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.development.en} ariaPressed="false">In development</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.active.en} ariaPressed="false">Active</Button>
+        <Button variant="chip" dataFilter={projectStatusLabels.exploration.en} ariaPressed="false">Experiments</Button>
       </div>
     </section>
 

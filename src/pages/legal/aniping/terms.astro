@@ -1,0 +1,10 @@
+---
+import Layout from '../../../components/Layout.astro';
+import LegalDocument from '../../../components/LegalDocument.astro';
+import { composeTerms } from '../../../data/legal/compose';
+import { buildAlternates } from '../../../data/i18n';
+const sections = composeTerms('aniping');
+---
+<Layout title="Términos y condiciones de Aniping | Koudt" description="Condiciones de uso de la aplicación Aniping: cuentas, notificaciones, contenido de catálogo y responsabilidad." path="/legal/aniping/terms/" locale="es" type="article" image="/assets/images/project-koudt-web.jpg" alternates={buildAlternates('/legal/aniping/terms/')}>
+  <main id="main" class="page-main"><section class="container terms-hero reveal" data-reveal><div class="terms-hero__copy"><h1>Términos y condiciones de Aniping</h1><p class="page-hero__lead">Última actualización: 21 de agosto de 2026</p></div></section><LegalDocument sections={sections} locale="es" tocTitle="Tabla de contenidos" tocLabel="Tabla de contenidos de términos" cardClass="terms-card" /></main>
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { buildAlternates } from '../data/i18n';
 ---
 <Layout
@@ -9,9 +10,8 @@ import { buildAlternates } from '../data/i18n';
   locale="es"
   image="/assets/images/project-koudt-web.jpg"
   alternates={buildAlternates('/contact/')}
-  noindex={true}
 >
-  <main class="page-main">
+  <main id="main" class="page-main">
     <section class="contact-page container reveal" data-reveal>
       <div class="contact-page__inner">
         <div class="contact-page__intro">
@@ -22,44 +22,7 @@ import { buildAlternates } from '../data/i18n';
         </div>
 
         <article class="contact-form-card contact-form-card--contact reveal" data-reveal>
-          <form class="contact-form" data-contact-page-form>
-            <div class="contact-form__field">
-              <label for="contact-name">Nombre completo</label>
-              <input id="contact-name" name="name" type="text" placeholder="Tu nombre" required />
-            </div>
-            <div class="contact-form__field">
-              <label for="contact-email">Correo electrónico</label>
-              <input id="contact-email" name="email" type="email" placeholder="tu@email.com" required />
-            </div>
-            <div class="contact-form__field">
-              <label for="contact-subject">Asunto</label>
-              <div class="contact-form__select-wrap">
-                <select id="contact-subject" name="subject" required>
-                  <option value="">Selecciona una opción</option>
-                  <option value="soporte">Soporte de aplicaciones</option>
-                  <option value="privacidad">Privacidad y datos</option>
-                  <option value="proyectos">Proyectos y colaboración</option>
-                  <option value="errores">Reportar errores</option>
-                  <option value="otros">Otros</option>
-                </select>
-                <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-              </div>
-            </div>
-            <div class="contact-form__field">
-              <label for="contact-message">Mensaje</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="5"
-                placeholder="¿En qué podemos ayudarte?"
-                required
-              ></textarea>
-            </div>
-            <button class="btn btn--primary contact-form__submit" type="submit">
-              <span>Enviar mensaje</span>
-              <span class="material-symbols-outlined" aria-hidden="true">send</span>
-            </button>
-          </form>
+          <ContactForm locale="es" idPrefix="contact" />
         </article>
 
         <article class="contact-secondary-card reveal" data-reveal>
@@ -78,45 +41,4 @@ import { buildAlternates } from '../data/i18n';
     </section>
   </main>
 
-  <script is:inline>
-    const params = new URLSearchParams(window.location.search);
-    const subjectLabels = {
-      soporte: 'Soporte de aplicaciones',
-      privacidad: 'Privacidad y datos',
-      proyectos: 'Proyectos y colaboración',
-      errores: 'Reportar errores',
-      otros: 'Otros',
-    };
-    const project = params.get('project') || '';
-    const subjectValue = params.get('subject') || '';
-    const form = document.querySelector('[data-contact-page-form]');
-
-    if (form instanceof HTMLFormElement) {
-      const subject = form.querySelector('[name="subject"]');
-      const message = form.querySelector('[name="message"]');
-
-      if (subject instanceof HTMLSelectElement && subjectValue) {
-        subject.value = subjectValue;
-      }
-
-      if (message instanceof HTMLTextAreaElement && project) {
-        message.value = `${'Proyecto relacionado'}: ${project}\n\n`;
-      }
-
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const formData = new FormData(form);
-        const name = String(formData.get('name') || '').trim();
-        const email = String(formData.get('email') || '').trim();
-        const subjectKey = String(formData.get('subject') || '').trim();
-        const text = String(formData.get('message') || '').trim();
-        const subjectText = subjectLabels[subjectKey] || 'Contacto Koudt';
-        const projectLine = project ? `${'Proyecto relacionado'}: ${project}\n` : '';
-        const body = `${projectLine}Nombre: ${name}\nCorreo: ${email}\nAsunto: ${subjectText}\n\n${text}`;
-
-        window.location.href =
-          `mailto:hello.world@koudt.dev?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(body)}`;
-      });
-    }
-  </script>
 </Layout>

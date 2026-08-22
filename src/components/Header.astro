@@ -1,7 +1,7 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import type { Locale } from '../data/i18n';
-import { getHeaderItems, ui } from '../data/i18n';
+import { getHeaderItems, localizePath, ui } from '../data/i18n';
 
 type Props = {
   currentPath: string;
@@ -11,6 +11,7 @@ type Props = {
 
 const { currentPath, locale, alternates } = Astro.props;
 const items = getHeaderItems(locale);
+const contactItem = items.find((item) => item.href === localizePath(locale, '/contact/')) ?? items.at(-1);
 
 const isActive = (href: string) => currentPath === href;
 ---
@@ -19,7 +20,7 @@ const isActive = (href: string) => currentPath === href;
     <a href={items[0].href} class="site-header__brand" aria-label="Koudt home">
       <img
         src={`${import.meta.env.BASE_URL}assets/images/logo.png`}
-        alt="Logo de Koudt"
+        alt={locale === 'es' ? 'Logo de Koudt' : 'Koudt logo'}
         class="site-brand__mark"
         width="40"
         height="40"
@@ -43,8 +44,12 @@ const isActive = (href: string) => currentPath === href;
 
     <div class="site-header__actions">
       <LanguageSwitcher locale={locale} alternates={alternates} />
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label={locale === 'es' ? 'Cambiar a modo oscuro' : 'Switch to dark mode'}>
+        <span class="material-symbols-outlined theme-toggle__icon-dark" aria-hidden="true">dark_mode</span>
+        <span class="material-symbols-outlined theme-toggle__icon-light" aria-hidden="true">light_mode</span>
+      </button>
       <a
-        href={items[3].href}
+        href={contactItem?.href}
         class="btn btn--primary site-header__cta"
         aria-label={ui[locale].contact}
       >
@@ -72,7 +77,7 @@ const isActive = (href: string) => currentPath === href;
               ))
             }
             <LanguageSwitcher locale={locale} alternates={alternates} />
-            <a href={items[3].href} class="btn btn--primary mobile-menu__cta">
+            <a href={contactItem?.href} class="btn btn--primary mobile-menu__cta">
               {ui[locale].contact}
             </a>
           </nav>
@@ -81,3 +86,45 @@ const isActive = (href: string) => currentPath === href;
     </div>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const themeLabels = {
+    es: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' },
+    en: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
+  } as const;
+
+  const syncThemeLabel = () => {
+    if (!toggle) return;
+    const isDark = document.documentElement.dataset.theme === 'dark'
+      || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    toggle.setAttribute('aria-label', isDark ? themeLabels[locale].toLight : themeLabels[locale].toDark);
+  };
+  syncThemeLabel();
+
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current = root.dataset.theme === 'dark'
+      ? 'dark'
+      : root.dataset.theme === 'light'
+        ? 'light'
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('koudt-theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu[open]');
+    if (!menu) return;
+    menu.removeAttribute('open');
+    menu.querySelector<HTMLElement>('summary')?.focus();
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.mobile-menu__panel a').forEach((link) => {
+    link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+  });
+</script>

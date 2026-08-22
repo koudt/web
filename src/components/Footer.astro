@@ -16,7 +16,7 @@ const items = getFooterItems(locale);
       <a href={items[0].href} class="site-footer__logo" aria-label="Koudt home">
         <img
           src={`${import.meta.env.BASE_URL}assets/images/logo.png`}
-          alt="Logo de Koudt"
+          alt={locale === 'es' ? 'Logo de Koudt' : 'Koudt logo'}
           class="site-footer__mark"
           width="44"
           height="44"

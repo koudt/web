@@ -22,6 +22,7 @@ const title =
 const description = project.description[locale];
 const statusLabel = projectStatusLabels[project.status][locale];
 const listPath = localizePath(locale, '/projects/');
+const canonical = `https://koudt.dev${alternates[locale]}`;
 const contactPath = localizePath(
   locale,
   `/contact/?subject=${project.kind === 'software' ? 'soporte' : 'proyectos'}&project=${encodeURIComponent(project.name)}`
@@ -68,17 +69,27 @@ const schemaByKind = {
     },
   },
 };
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: locale === 'es' ? 'Inicio' : 'Home', item: `https://koudt.dev${localizePath(locale, '/')}` },
+    { '@type': 'ListItem', position: 2, name: locale === 'es' ? 'Proyectos' : 'Projects', item: `https://koudt.dev${listPath}` },
+    { '@type': 'ListItem', position: 3, name: project.name, item: canonical },
+  ],
+};
 ---
 <Layout
   title={title}
-  description={description}
+  description={project.summary[locale]}
   path={path}
   locale={locale}
   image={project.image}
   alternates={alternates}
-  jsonLd={schemaByKind[project.kind]}
+  jsonLd={[schemaByKind[project.kind], breadcrumbs]}
 >
-  <main class="page-main">
+  <main id="main" class="page-main">
     <section class="page-hero container reveal" data-reveal>
       <div class="project-detail-hero">
         <div class="project-detail-hero__copy">

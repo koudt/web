@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import AppCard from '../../components/AppCard.astro';
+import { apps } from '../../data/apps';
+import { buildAlternates } from '../../data/i18n';
+---
+<Layout title="Apps | Koudt" description="Koudt apps available on iOS: Aniping and Saldados." path="/en/apps/" locale="en" image="/assets/images/project-koudt-web.jpg" alternates={buildAlternates('/apps/')}>
+  <main id="main" class="page-main page-main--projects">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="page-hero__content">
+        <h1>Apps you can use today</h1>
+        <p class="page-hero__lead">Two apps built to solve everyday things with clarity and no friction.</p>
+      </div>
+    </section>
+    <section class="container">
+      <div class="apps-grid">{apps.map((app) => <AppCard app={app} locale="en" />)}</div>
+    </section>
+  </main>
+</Layout>

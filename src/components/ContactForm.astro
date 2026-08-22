@@ -1,0 +1,263 @@
+---
+import { localizePath } from '../data/i18n';
+import { FORMSPREE_ENDPOINT } from '../data/site';
+
+type Props = {
+  locale: 'es' | 'en';
+  idPrefix: string;
+  defaultSubject?: string;
+};
+
+const { locale, idPrefix, defaultSubject } = Astro.props;
+const isSupport = idPrefix === 'support';
+const copy = {
+  es: {
+    contact: {
+      name: 'Nombre completo',
+      namePlaceholder: 'Tu nombre',
+      emailPlaceholder: 'tu@email.com',
+      subjectPlaceholder: 'Selecciona una opción',
+      messagePlaceholder: '¿En qué podemos ayudarte?',
+      submit: 'Enviar mensaje',
+    },
+    support: {
+      name: 'Nombre',
+      namePlaceholder: 'Tu nombre completo',
+      emailPlaceholder: 'tu@email.com',
+      subjectPlaceholder: 'Selecciona un motivo',
+      messagePlaceholder: '¿En qué podemos ayudarte?',
+      submit: 'Enviar mensaje',
+    },
+    email: 'Correo electrónico',
+    subject: 'Asunto',
+    message: 'Mensaje',
+    options: {
+      soporte: 'Soporte de aplicaciones',
+      privacidad: 'Privacidad y datos',
+      proyectos: 'Proyectos y colaboración',
+      errores: 'Reportar errores',
+      otros: 'Otros',
+    },
+    consent: 'He leído y acepto la',
+    privacy: 'Política de Privacidad',
+    pending: 'Enviando…',
+    success: 'Mensaje enviado. Te responderemos pronto.',
+    error: 'No se pudo enviar. Escríbenos directamente a',
+    subjectLine: 'Nuevo mensaje desde koudt.dev',
+  },
+  en: {
+    contact: {
+      name: 'Full name',
+      namePlaceholder: 'Your name',
+      emailPlaceholder: 'you@email.com',
+      subjectPlaceholder: 'Select an option',
+      messagePlaceholder: 'How can we help you?',
+      submit: 'Send message',
+    },
+    support: {
+      name: 'Name',
+      namePlaceholder: 'Your full name',
+      emailPlaceholder: 'you@email.com',
+      subjectPlaceholder: 'Select a reason',
+      messagePlaceholder: 'How can we help you?',
+      submit: 'Send message',
+    },
+    email: 'Email address',
+    subject: 'Subject',
+    message: 'Message',
+    options: {
+      soporte: 'Application support',
+      privacidad: 'Privacy and data',
+      proyectos: 'Projects and collaboration',
+      errores: 'Report errors',
+      otros: 'Other',
+    },
+    consent: 'I have read and accept the',
+    privacy: 'Privacy Policy',
+    pending: 'Sending…',
+    success: "Message sent. We'll get back to you soon.",
+    error: "Couldn't send it. Email us directly at",
+    subjectLine: 'New message from koudt.dev',
+  },
+} as const;
+const strings = copy[locale][isSupport ? 'support' : 'contact'];
+const formCopy = copy[locale];
+const privacyPath = localizePath(locale, '/privacy/');
+---
+
+<form
+  class="contact-form"
+  data-form-id={idPrefix}
+  data-endpoint={FORMSPREE_ENDPOINT}
+>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-name`}>{strings.name}</label>
+    <input id={`${idPrefix}-name`} name="name" type="text" placeholder={strings.namePlaceholder} required />
+  </div>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-email`}>{formCopy.email}</label>
+    <input id={`${idPrefix}-email`} name="email" type="email" placeholder={strings.emailPlaceholder} required />
+  </div>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-subject`}>{formCopy.subject}</label>
+    <div class="contact-form__select-wrap">
+      <select id={`${idPrefix}-subject`} name="subject" required>
+        <option value="">{strings.subjectPlaceholder}</option>
+        <option value="soporte" selected={defaultSubject === 'soporte'}>{formCopy.options.soporte}</option>
+        <option value="privacidad" selected={defaultSubject === 'privacidad'}>{formCopy.options.privacidad}</option>
+        <option value="proyectos" selected={defaultSubject === 'proyectos'}>{formCopy.options.proyectos}</option>
+        <option value="errores" selected={defaultSubject === 'errores'}>{formCopy.options.errores}</option>
+        <option value="otros" selected={defaultSubject === 'otros'}>{formCopy.options.otros}</option>
+      </select>
+      <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+    </div>
+  </div>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-message`}>{formCopy.message}</label>
+    <textarea id={`${idPrefix}-message`} name="message" rows="5" placeholder={strings.messagePlaceholder} required></textarea>
+  </div>
+  <label class="contact-form__consent">
+    <input id={`${idPrefix}-consent`} type="checkbox" name="consent" required />
+    <span>{formCopy.consent} <a href={privacyPath}>{formCopy.privacy}</a>.</span>
+  </label>
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+  <input type="hidden" name="_subject" value={formCopy.subjectLine} />
+  <button class="btn btn--primary contact-form__submit" type="submit">
+    <span>{strings.submit}</span>
+    <span class="material-symbols-outlined" aria-hidden="true">send</span>
+  </button>
+</form>
+<div class="contact-form__status" role="status" aria-live="polite" data-form-status hidden></div>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-form-id]');
+
+  forms.forEach((form) => {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const endpoint = form.dataset.endpoint;
+    const status = form.nextElementSibling;
+    const button = form.querySelector<HTMLButtonElement>('.contact-form__submit');
+    const buttonText = button?.querySelector('span');
+    const originalText = buttonText?.textContent || '';
+    const pendingText = locale === 'en' ? 'Sending…' : 'Enviando…';
+    const successText = locale === 'en' ? "Message sent. We'll get back to you soon." : 'Mensaje enviado. Te responderemos pronto.';
+    const errorText = locale === 'en' ? "Couldn't send it. Email us directly at" : 'No se pudo enviar. Escríbenos directamente a';
+    const projectLabel = locale === 'en' ? 'Related project' : 'Proyecto relacionado';
+    const params = new URLSearchParams(window.location.search);
+    const project = params.get('project') || '';
+    const subjectValue = params.get('subject') || '';
+    const subject = form.elements.namedItem('subject');
+    const message = form.elements.namedItem('message');
+
+    if (subject instanceof HTMLSelectElement && subjectValue) subject.value = subjectValue;
+    if (message instanceof HTMLTextAreaElement && project) message.value = `${projectLabel}: ${project}\n\n`;
+
+    const showStatus = (type: 'success' | 'error') => {
+      if (!(status instanceof HTMLDivElement)) return;
+      status.hidden = false;
+      status.className = `contact-form__status is-${type}`;
+      status.innerHTML = type === 'success'
+        ? `<span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span>${successText}</span>`
+        : `<span class="material-symbols-outlined" aria-hidden="true">error</span><span>${errorText} <a href="mailto:hello.world@koudt.dev">hello.world@koudt.dev</a>.</span>`;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity() || !button || !buttonText) return;
+
+      button.disabled = true;
+      button.classList.add('is-loading');
+      buttonText.textContent = pendingText;
+
+      const finishSuccess = () => {
+        showStatus('success');
+        form.reset();
+        window.setTimeout(() => {
+          button.disabled = false;
+          button.classList.remove('is-loading');
+          buttonText.textContent = originalText;
+        }, 3000);
+      };
+
+      if (String(new FormData(form).get('_gotcha') || '').trim()) {
+        finishSuccess();
+        return;
+      }
+
+      try {
+        const response = await fetch(endpoint || '', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) throw new Error('Formspree request failed');
+        finishSuccess();
+      } catch {
+        showStatus('error');
+        button.disabled = false;
+        button.classList.remove('is-loading');
+        buttonText.textContent = originalText;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-form__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .contact-form__consent input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+  }
+
+  .contact-form__consent a,
+  .contact-form__status a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .contact-form__status {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .contact-form__status[hidden] {
+    display: none;
+  }
+
+  .contact-form__status.is-success {
+    color: var(--color-success, #26734d);
+  }
+
+  .contact-form__status.is-error {
+    color: var(--color-error, #b42318);
+  }
+
+  .contact-form__submit.is-loading .material-symbols-outlined {
+    animation: contact-form-spin 800ms linear infinite;
+  }
+
+  @keyframes contact-form-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form__submit.is-loading .material-symbols-outlined {
+      animation: none;
+    }
+  }
+</style>

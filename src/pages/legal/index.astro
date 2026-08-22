@@ -1,0 +1,7 @@
+---
+import Layout from '../../components/Layout.astro';
+import { buildAlternates, localizePath } from '../../data/i18n';
+---
+<Layout title="Documentos legales | Koudt" description="Índice de políticas de privacidad y términos y condiciones de Koudt, Aniping y Saldados." path="/legal/" locale="es" alternates={buildAlternates('/legal/')}>
+  <main id="main" class="page-main"><section class="container legal-shell"><article class="legal-card reveal" data-reveal><header class="legal-card__header"><h1>Documentos legales</h1><p class="legal-card__intro">Aquí encontrarás el documento maestro que cubre todo Koudt y los documentos específicos por aplicación.</p></header><div class="legal-card__body"><section class="legal-section"><h2>Koudt (sitio, Aniping y Saldados)</h2><p><a href={localizePath('es', '/privacy/')}>Política de privacidad</a> · <a href={localizePath('es', '/terms/')}>Términos y condiciones</a></p></section><section class="legal-section"><h2>Aniping</h2><p><a href={localizePath('es', '/legal/aniping/privacy/')}>Política de privacidad</a> · <a href={localizePath('es', '/legal/aniping/terms/')}>Términos y condiciones</a></p></section><section class="legal-section"><h2>Saldados</h2><p><a href={localizePath('es', '/legal/saldados/privacy/')}>Política de privacidad</a> · <a href={localizePath('es', '/legal/saldados/terms/')}>Términos y condiciones</a></p></section></div></article></section></main>
+</Layout>

@@ -36,6 +36,7 @@ export const buildAlternates = (path: string) => ({
 
 export const getHeaderItems = (locale: Locale) => [
   { href: localizePath(locale, '/'), label: locale === 'es' ? 'Inicio' : 'Home' },
+  { href: localizePath(locale, '/apps/'), label: 'Apps' },
   {
     href: localizePath(locale, '/projects/'),
     label: locale === 'es' ? 'Proyectos' : 'Projects',

@@ -3,10 +3,13 @@ import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import AppCard from '../components/AppCard.astro';
 import { buildAlternates, localizePath } from '../data/i18n';
+import { apps } from '../data/apps';
 import { projects } from '../data/projects';
 
 const featuredProjects = projects;
+const featuredApps = apps;
 ---
 <Layout
   title="Koudt | Productos digitales, aplicaciones y herramientas web"
@@ -23,7 +26,7 @@ const featuredProjects = projects;
     slogan: 'Productos digitales, aplicaciones y herramientas web.',
   }}
 >
-  <main>
+  <main id="main">
     <section class="hero container reveal" data-reveal>
       <div class="hero__copy">
         <h1>Koudt crea productos digitales simples, útiles y con propósito.</h1>
@@ -37,16 +40,11 @@ const featuredProjects = projects;
         <p class="hero__supporting">
           Apps móviles, herramientas web, productos digitales y experimentos tecnológicos desde una sola marca.
         </p>
-      </div>
-
-      <div class="hero__media">
-        <img
-          src={`${import.meta.env.BASE_URL}assets/images/hero-workspace.jpg`}
-          alt="Espacio de trabajo digital minimalista con laptop y composiciones de interfaz en tonos lavanda e índigo."
-          width="512"
-          height="512"
-          fetchpriority="high"
-        />
+        <div class="hero__proof">
+          <span class="hero__proof-label">Ya disponibles en iOS</span>
+          <a href={localizePath('es', '/apps/aniping/')} class="hero__proof-app"><img src={`${import.meta.env.BASE_URL}assets/apps/aniping/icon.png`} alt="Aniping" width="40" height="40" loading="lazy" /><span>Aniping</span></a>
+          <a href={localizePath('es', '/apps/saldados/')} class="hero__proof-app"><img src={`${import.meta.env.BASE_URL}assets/apps/saldados/icon.png`} alt="Saldados" width="40" height="40" loading="lazy" /><span>Saldados</span></a>
+        </div>
       </div>
     </section>
 
@@ -127,6 +125,13 @@ const featuredProjects = projects;
             <p>La estabilidad, la privacidad y la claridad son parte esencial de cada producto.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <SectionTitle eyebrow="Apps" title="Apps que ya puedes usar" text="Aniping y Saldados ya están disponibles en iOS. Android está en camino." />
+        <div class="apps-grid">{featuredApps.map((app) => <AppCard app={app} locale="es" />)}</div>
       </div>
     </section>
 

@@ -1,0 +1,8 @@
+---
+import AppDetail from '../../../components/AppDetail.astro';
+import { apps } from '../../../data/apps';
+
+export const getStaticPaths = () => apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+const { app } = Astro.props;
+---
+<AppDetail locale="en" app={app} />

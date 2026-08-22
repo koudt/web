@@ -3,10 +3,13 @@ import Layout from '../../components/Layout.astro';
 import Button from '../../components/Button.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import AppCard from '../../components/AppCard.astro';
 import { buildAlternates, localizePath } from '../../data/i18n';
+import { apps } from '../../data/apps';
 import { projects } from '../../data/projects';
 
 const featuredProjects = projects;
+const featuredApps = apps;
 ---
 <Layout
   title="Koudt | Digital products, apps, and web tools"
@@ -23,7 +26,7 @@ const featuredProjects = projects;
     slogan: 'Digital products, applications, and web tools.',
   }}
 >
-  <main>
+  <main id="main">
     <section class="hero container reveal" data-reveal>
       <div class="hero__copy">
         <h1>Koudt creates digital products that are simple, useful, and purposeful.</h1>
@@ -37,16 +40,11 @@ const featuredProjects = projects;
         <p class="hero__supporting">
           Mobile apps, web tools, digital products, and technology experiments under a single brand.
         </p>
-      </div>
-
-      <div class="hero__media">
-        <img
-          src={`${import.meta.env.BASE_URL}assets/images/hero-workspace.jpg`}
-          alt="Minimalist digital workspace with a laptop and interface compositions in lavender and indigo tones."
-          width="512"
-          height="512"
-          fetchpriority="high"
-        />
+        <div class="hero__proof">
+          <span class="hero__proof-label">Already on iOS</span>
+          <a href={localizePath('en', '/apps/aniping/')} class="hero__proof-app"><img src={`${import.meta.env.BASE_URL}assets/apps/aniping/icon.png`} alt="Aniping" width="40" height="40" loading="lazy" /><span>Aniping</span></a>
+          <a href={localizePath('en', '/apps/saldados/')} class="hero__proof-app"><img src={`${import.meta.env.BASE_URL}assets/apps/saldados/icon.png`} alt="Saldados" width="40" height="40" loading="lazy" /><span>Saldados</span></a>
+        </div>
       </div>
     </section>
 
@@ -127,6 +125,13 @@ const featuredProjects = projects;
             <p>Stability, privacy, and clarity are an essential part of every product.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <SectionTitle eyebrow="Apps" title="Apps you can use today" text="Aniping and Saldados are already available on iOS. Android is on its way." />
+        <div class="apps-grid">{featuredApps.map((app) => <AppCard app={app} locale="en" />)}</div>
       </div>
     </section>
 

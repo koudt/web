@@ -9,7 +9,7 @@ type Props = {
 
 const { locale, alternates } = Astro.props;
 ---
-<div class="language-switcher" aria-label={ui[locale].language}>
+<nav class="language-switcher" aria-label={ui[locale].language}>
   {locales.map((targetLocale) => (
     <a
       href={alternates[targetLocale]}
@@ -21,4 +21,4 @@ const { locale, alternates } = Astro.props;
       {localeMeta[targetLocale].label}
     </a>
   ))}
-</div>
+</nav>

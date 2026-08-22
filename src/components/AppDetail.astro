@@ -1,0 +1,50 @@
+---
+import Button from './Button.astro';
+import Layout from './Layout.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import type { Locale } from '../data/i18n';
+import type { AppProduct } from '../data/apps';
+import { buildAlternates, localizePath } from '../data/i18n';
+import { getAppPath } from '../data/apps';
+
+type Props = { locale: Locale; app: AppProduct };
+const { locale, app } = Astro.props;
+const path = getAppPath(locale, app.slug);
+const alternates = buildAlternates(`/apps/${app.slug}/`);
+const description = app.description[locale];
+const listPath = localizePath(locale, '/apps/');
+const canonical = `https://koudt.dev${alternates[locale]}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: app.name,
+  description,
+  applicationCategory: app.slug === 'aniping' ? 'EntertainmentApplication' : 'FinanceApplication',
+  operatingSystem: 'iOS',
+  url: `https://koudt.dev${alternates[locale]}`,
+  image: `https://koudt.dev${app.screenshots[0]}`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Koudt' },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: locale === 'es' ? 'Inicio' : 'Home', item: `https://koudt.dev${localizePath(locale, '/')}` },
+    { '@type': 'ListItem', position: 2, name: 'Apps', item: `https://koudt.dev${listPath}` },
+    { '@type': 'ListItem', position: 3, name: app.name, item: canonical },
+  ],
+};
+---
+<Layout title={`${app.name} | Koudt app`} description={app.summary[locale]} path={path} locale={locale} image={app.screenshots[0]} alternates={alternates} jsonLd={[jsonLd, breadcrumbs]}>
+  <main id="main" class="page-main">
+    <section class="page-hero container reveal" data-reveal>
+      <div class="app-detail-hero">
+        <div class="project-detail-hero__copy"><p class="project-detail-hero__eyebrow">{locale === 'es' ? 'App Koudt' : 'Koudt app'}</p><h1>{app.name}</h1><p class="page-hero__lead">{app.tagline[locale]}</p><div class="app-card__platforms"><span class="status-pill status--active">{locale === 'es' ? 'Disponible en iOS' : 'Available on iOS'}</span><span class="status-pill status--exploration">{locale === 'es' ? 'Android en camino' : 'Android coming soon'}</span></div><div class="project-detail-hero__actions"><Button href={app.appStoreUrl} variant="primary" target="_blank" rel="noopener noreferrer">{locale === 'es' ? 'Abrir en App Store' : 'Open in App Store'}</Button><Button href={app.websiteUrl} variant="secondary" target="_blank" rel="noopener noreferrer">{locale === 'es' ? 'Ver sitio de la app' : 'View app site'}</Button></div></div>
+        <div class="app-detail-hero__icon-wrap"><img src={`${import.meta.env.BASE_URL}${app.icon.replace(/^\//, '')}`} alt={app.name} width="200" height="200" loading="eager" fetchpriority="high" /></div>
+      </div>
+    </section>
+    <section class="section section--soft"><div class="container app-screenshots">{app.screenshots.map((screenshot, index) => <PhoneFrame src={screenshot} alt={`${app.name} screenshot ${index + 1}`} priority={index === 0} />)}</div></section>
+    <section class="section"><div class="container app-detail-grid"><article class="project-detail-panel reveal" data-reveal><h2>{locale === 'es' ? 'Características' : 'Features'}</h2><ul class="project-card__list">{app.features[locale].map((feature) => <li>{feature}</li>)}</ul></article><article class="project-detail-panel reveal" data-reveal><h2>{locale === 'es' ? 'Tecnologías' : 'Technologies'}</h2><div class="project-card__tags">{app.tech.map((tech) => <span class="tech-tag">{tech}</span>)}</div></article><article class="project-detail-panel reveal" data-reveal><h2>{locale === 'es' ? 'Legal' : 'Legal'}</h2><div class="project-detail-hero__actions"><Button href={localizePath(locale, app.privacyPath)} variant="secondary">{locale === 'es' ? 'Política de privacidad' : 'Privacy policy'}</Button><Button href={localizePath(locale, app.termsPath)} variant="secondary">{locale === 'es' ? 'Términos y condiciones' : 'Terms and conditions'}</Button></div></article></div></section>
+  </main>
+</Layout>

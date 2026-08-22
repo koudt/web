@@ -1,0 +1,10 @@
+---
+import Layout from '../../../../components/Layout.astro';
+import LegalDocument from '../../../../components/LegalDocument.astro';
+import { composeTerms } from '../../../../data/legal/compose';
+import { buildAlternates } from '../../../../data/i18n';
+const sections = composeTerms('saldados');
+---
+<Layout title="Saldados Terms and Conditions | Koudt" description="Terms of use for the Saldados app: nature of the service, accuracy of records and the free plan." path="/en/legal/saldados/terms/" locale="en" type="article" image="/assets/images/project-koudt-web.jpg" alternates={buildAlternates('/legal/saldados/terms/')}>
+  <main id="main" class="page-main"><section class="container terms-hero reveal" data-reveal><div class="terms-hero__copy"><h1>Saldados Terms and Conditions</h1><p class="page-hero__lead">Last updated: August 21, 2026</p></div></section><LegalDocument sections={sections} locale="en" tocTitle="Table of contents" tocLabel="Terms table of contents" cardClass="terms-card" /></main>
+</Layout>

@@ -1,116 +1,26 @@
 ---
 import Layout from '../components/Layout.astro';
+import LegalDocument from '../components/LegalDocument.astro';
+import { composePrivacy } from '../data/legal/compose';
 import { buildAlternates } from '../data/i18n';
 
-const sections = [
-  {
-    heading: '1. Responsable',
-    body:
-      'El responsable de este sitio web y de los proyectos publicados bajo la marca Koudt es Koudt. Para cualquier consulta relacionada con privacidad, puedes escribir a hello.world@koudt.dev.',
-  },
-  {
-    heading: '2. Información que podemos recopilar',
-    body:
-      'Dependiendo del proyecto, aplicación o forma de contacto utilizada, podemos recopilar información como nombre, correo electrónico, mensaje enviado, información técnica del dispositivo, registros de uso, datos de diagnóstico, dirección IP aproximada, tipo de navegador, sistema operativo y otra información necesaria para prestar soporte, mejorar la experiencia o mantener la seguridad de los servicios.',
-  },
-  {
-    heading: '3. Información proporcionada voluntariamente',
-    body:
-      'Cuando una persona nos contacta por correo electrónico o mediante formularios, puede proporcionarnos información personal de forma voluntaria. Esta información será utilizada únicamente para responder consultas, brindar soporte, atender solicitudes o dar seguimiento a la comunicación.',
-  },
-  {
-    heading: '4. Uso de la información',
-    body:
-      'La información recopilada puede utilizarse para responder consultas, brindar soporte, mejorar proyectos, detectar errores, mantener la seguridad, analizar el rendimiento de los servicios, cumplir obligaciones legales y comunicar información relacionada con productos o servicios solicitados por el usuario.',
-  },
-  {
-    heading: '5. Cookies y tecnologías similares',
-    body:
-      'El sitio web de Koudt puede utilizar cookies o tecnologías similares para mejorar la experiencia de navegación, recordar preferencias, analizar tráfico o medir el funcionamiento del sitio. El usuario puede configurar su navegador para rechazar o eliminar cookies, aunque algunas funciones podrían verse afectadas.',
-  },
-  {
-    heading: '6. Servicios de terceros',
-    body:
-      'Algunos proyectos de Koudt pueden utilizar servicios de terceros para alojamiento, analítica, autenticación, bases de datos, envío de correos, procesamiento técnico o distribución de aplicaciones. Estos proveedores pueden procesar información de acuerdo con sus propias políticas de privacidad. Se procurará utilizar servicios confiables y adecuados para la finalidad correspondiente.',
-  },
-  {
-    heading: '7. Publicación en tiendas de aplicaciones',
-    body:
-      'Las aplicaciones publicadas por Koudt en plataformas como Google Play o App Store pueden estar sujetas a políticas adicionales de dichas plataformas. La información gestionada por Google, Apple u otros proveedores se rige por sus propias condiciones y políticas de privacidad.',
-  },
-  {
-    heading: '8. Conservación de datos',
-    body:
-      'Conservaremos la información únicamente durante el tiempo necesario para cumplir las finalidades descritas en esta política, atender solicitudes, mantener registros técnicos, resolver incidencias o cumplir obligaciones legales aplicables.',
-  },
-  {
-    heading: '9. Seguridad',
-    body:
-      'Koudt adopta medidas razonables para proteger la información frente a accesos no autorizados, pérdida, uso indebido o alteración. Sin embargo, ningún sistema digital puede garantizar seguridad absoluta.',
-  },
-  {
-    heading: '10. Derechos de los usuarios',
-    body:
-      'Los usuarios pueden solicitar acceso, corrección, actualización o eliminación de sus datos personales cuando corresponda. Para realizar una solicitud, pueden escribir a hello.world@koudt.dev indicando claramente el motivo de la solicitud.',
-  },
-  {
-    heading: '11. Menores de edad',
-    body:
-      'Los productos y servicios de Koudt no están dirigidos intencionalmente a menores de edad sin autorización de sus padres, madres o tutores legales. Si se detecta que se ha recopilado información de un menor sin autorización correspondiente, se podrá solicitar su eliminación.',
-  },
-  {
-    heading: '12. Transferencias internacionales',
-    body:
-      'Algunos servicios utilizados por Koudt pueden operar en distintos países. Al utilizar el sitio o los proyectos de Koudt, el usuario entiende que la información podría ser procesada en ubicaciones diferentes a su país de residencia, siempre bajo medidas razonables de protección.',
-  },
-  {
-    heading: '13. Cambios en esta política',
-    body:
-      'Koudt puede actualizar esta Política de Privacidad para reflejar cambios en sus proyectos, servicios, obligaciones legales o prácticas internas. La versión vigente estará siempre disponible en esta página.',
-  },
-  {
-    heading: '14. Contacto',
-    body:
-      'Para consultas relacionadas con esta Política de Privacidad, solicitudes de datos o temas de privacidad, puedes escribir a hello.world@koudt.dev.',
-  },
-];
+const sections = composePrivacy('master');
 ---
 <Layout
   title="Política de privacidad | Koudt"
-  description="Consulta la política de privacidad de Koudt y conoce cómo se puede recopilar, usar y proteger la información de usuarios y visitantes."
+  description="Política de privacidad de Koudt, Aniping y Saldados: qué datos recopilamos, cómo los usamos y tus derechos, con cobertura GDPR, CCPA, LGPD y Ley 29733 de Perú."
   path="/privacy/"
   locale="es"
   type="article"
   alternates={buildAlternates('/privacy/')}
-  noindex={true}
 >
-  <main class="page-main">
-    <section class="container legal-shell">
-      <article class="legal-card reveal" data-reveal>
-        <header class="legal-card__header">
-          <h1>Política de privacidad</h1>
-          <p class="legal-card__date">Última actualización: 17 de mayo de 2026</p>
-          <p class="legal-card__intro">
-            En Koudt valoramos la privacidad de las personas que visitan nuestro sitio web, utilizan nuestras aplicaciones o se comunican con nosotros. Esta Política de Privacidad explica de forma general qué información podemos recopilar, cómo la usamos y qué derechos pueden tener los usuarios respecto a sus datos.
-          </p>
-        </header>
-
-        <div class="legal-card__body">
-          {sections.map((section) => (
-            <section class="legal-section">
-              <h2>{section.heading}</h2>
-              <p>{section.body}</p>
-            </section>
-          ))}
-
-          <section class="legal-section legal-section--note">
-            <h2>Nota</h2>
-            <p>
-              Esta política tiene carácter informativo general y puede adaptarse según las características específicas de cada aplicación o servicio publicado por Koudt.
-            </p>
-          </section>
-        </div>
-      </article>
-    </section>
+  <main id="main" class="page-main">
+    <LegalDocument sections={sections} locale="es" tocTitle="Tabla de contenidos" tocLabel="Tabla de contenidos de privacidad" cardClass="legal-card">
+      <header class="legal-card__header">
+        <h1>Política de privacidad</h1>
+        <p class="legal-card__date">Última actualización: 21 de agosto de 2026</p>
+        <p class="legal-card__intro">En Koudt valoramos la privacidad de las personas que visitan nuestro sitio web, utilizan nuestras aplicaciones o se comunican con nosotros. Esta Política de Privacidad explica qué información recopilamos, cómo la usamos y qué derechos tienes sobre tus datos.</p>
+      </header>
+    </LegalDocument>
   </main>
 </Layout>
